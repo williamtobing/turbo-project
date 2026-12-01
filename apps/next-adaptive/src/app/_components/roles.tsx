@@ -13,7 +13,7 @@ export const Roles = () => (
           'flex md:rounded-md md:border-[3.5px] md:shadow-neu-6'
         )}
       >
-        <span className="flex items-center justify-center border-r-2 border-bunker bg-chalky p-1.5 md:border-r-[3.5px]">
+        <span className="flex items-center justify-center border-r-2 border-bunker bg-paper p-1.5 md:border-r-[3.5px]">
           <Icon path={role.iconPath} className="md:size-10" />
         </span>
         {/* The label may wrap: a clipped job title is worse than a two-line chip */}

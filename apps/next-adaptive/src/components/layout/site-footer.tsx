@@ -1,4 +1,5 @@
 import { Icon } from '~/components/icons/icon';
+import { ThemePicker } from '~/components/layout/theme-picker';
 import { ExternalLink } from '~/components/ui/external-link';
 import { neuBoxVariants } from '~/components/ui/neu-box-variants';
 import { siteConfig } from '~/config/site';
@@ -40,19 +41,27 @@ export const SiteFooter = () => (
       </div>
     </div>
 
-    <div className="bg-bunker px-4">
-      <p className="mx-auto max-w-7xl py-2 text-center text-xs font-semibold italic">
-        Built by <span className="text-portage">{siteConfig.name}</span>. The source code is
-        available on{' '}
-        <ExternalLink
-          href={siteConfig.links.source}
-          className="text-chalky underline"
-          data-testid="lnkSource_Footer"
-        >
-          GitHub
-        </ExternalLink>
-        .
-      </p>
+    {/*
+     * The bottom bar. Its colours are fixed, so the theme swatches read the same in any theme.
+     * From `md` up it is as tall as before the swatches came: 24px of swatch in 4px of padding.
+     */}
+    <div className="bg-bunker">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-x-6 gap-y-3 px-4 py-3 md:flex-row md:justify-between md:py-1">
+        <p className="text-center text-xs font-semibold italic md:text-left">
+          Built by <span className="text-portage">{siteConfig.name}</span>. The source code is
+          available on{' '}
+          <ExternalLink
+            href={siteConfig.links.source}
+            className="text-chalky underline"
+            data-testid="lnkSource_Footer"
+          >
+            GitHub
+          </ExternalLink>
+          .
+        </p>
+
+        <ThemePicker />
+      </div>
     </div>
   </footer>
 );

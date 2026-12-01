@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const NotFound = () => (
-  <main className="flex min-h-dvh items-center justify-center bg-my-white p-4">
+  <main className="flex min-h-dvh items-center justify-center bg-surface p-4">
     <div className={cn(neuBoxVariants({ size: 'xl' }), 'w-full max-w-md')}>
       <div className="flex items-center justify-between p-1 pl-2">
         <p className="text-xs font-bold tracking-wide uppercase">Error 404</p>
@@ -25,7 +25,7 @@ const NotFound = () => (
         />
       </div>
 
-      <div className="space-y-3 bg-chalky p-3.5">
+      <div className="space-y-3 bg-paper p-3.5">
         <h1 className="text-2xl font-bold">This folder is empty</h1>
         <p className="font-medium">The page you are looking for does not exist, or it has moved.</p>
         <Link

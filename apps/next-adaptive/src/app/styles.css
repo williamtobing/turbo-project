@@ -17,6 +17,17 @@
 
   /* accent */
   --color-chalky: #e8d487;
+  --color-sky-blue: #87cbe8;
+
+  /*
+   * Roles: what a colour is for, not which colour it is. A theme (further down) picks the palette
+   * colour that plays each role; these are the values of the default theme.
+   * surface: the page behind everything. chrome: window title bars and their buttons, chips,
+   * the menu drawer. paper: the inside of a window.
+   */
+  --color-surface: var(--color-my-white);
+  --color-chrome: var(--color-portage);
+  --color-paper: var(--color-chalky);
 
   /* brands shown in the "Built for" strip */
   --color-kupon-blue: #64b0f4;
@@ -51,6 +62,46 @@
 
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * The themes a visitor can pick in the footer (`~/config/themes` lists them; a test keeps the two
+ * in step). Each one only re-casts the palette: no theme brings a colour of its own.
+ * The surface stays light, because text in bunker, daisy-bush and bright-gray sits on it. The three
+ * roles differ within a theme, because a title bar and a hover state must show against the
+ * colour next to them.
+ * `data-theme` is on `<html>`, and on each swatch of the picker so it can show its own theme.
+ */
+@layer base {
+  [data-theme='classic'] {
+    --color-surface: var(--color-my-white);
+    --color-chrome: var(--color-portage);
+    --color-paper: var(--color-chalky);
+  }
+
+  [data-theme='lavender'] {
+    --color-surface: var(--color-my-white);
+    --color-chrome: var(--color-dull-lavender);
+    --color-paper: var(--color-pure-white);
+  }
+
+  [data-theme='sky'] {
+    --color-surface: var(--color-pure-white);
+    --color-chrome: var(--color-sky-blue);
+    --color-paper: var(--color-my-white);
+  }
+
+  [data-theme='sand'] {
+    --color-surface: var(--color-chalky);
+    --color-chrome: var(--color-portage);
+    --color-paper: var(--color-my-white);
+  }
+
+  [data-theme='sunny'] {
+    --color-surface: var(--color-pure-white);
+    --color-chrome: var(--color-chalky);
+    --color-paper: var(--color-my-white);
+  }
 }
 
 @layer base {

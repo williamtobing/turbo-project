@@ -114,7 +114,7 @@ export const SiteMenu = ({ page, items, externalLinks, className }: SiteMenuProp
         aria-label="Main"
         inert={!isOpen}
         className={cx(
-          'fixed inset-y-0 right-0 z-20 w-4/5 max-w-lg overflow-y-auto border-l-4 border-bunker bg-portage',
+          'fixed inset-y-0 right-0 z-20 w-4/5 max-w-lg overflow-y-auto border-l-4 border-bunker bg-chrome',
           'transition-transform duration-500 ease-out motion-reduce:transition-none',
           isOpen ? 'translate-x-0' : 'translate-x-full'
         )}
@@ -123,7 +123,7 @@ export const SiteMenu = ({ page, items, externalLinks, className }: SiteMenuProp
           <button
             ref={closeButtonRef}
             type="button"
-            className={cx(neuBoxVariants({ size: 'sm', tone: 'chalky' }), 'cursor-pointer p-1')}
+            className={cx(neuBoxVariants({ size: 'sm', tone: 'paper' }), 'cursor-pointer p-1')}
             onClick={close}
             data-testid={`btnMenuClose_${page}`}
           >

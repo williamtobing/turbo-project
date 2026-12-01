@@ -178,7 +178,7 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
             )}
           >
             <div
-              className="sticky top-0 z-10 flex cursor-grab touch-none items-center justify-between gap-2 bg-portage p-1 pl-2 select-none active:cursor-grabbing"
+              className="sticky top-0 z-10 flex cursor-grab touch-none items-center justify-between gap-2 bg-chrome p-1 pl-2 select-none active:cursor-grabbing"
               onPointerDown={startDrag}
               onPointerMove={drag}
               onPointerUp={endDrag}
@@ -206,7 +206,7 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
               />
             </div>
 
-            <div className="shrink-0 bg-chalky p-5">{children}</div>
+            <div className="shrink-0 bg-paper p-5">{children}</div>
           </div>
 
           {/* After the window in the markup, so the window's own buttons come first; under it on screen */}
@@ -292,7 +292,7 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
           />
         </div>
 
-        <div hidden={isMinimized} className="flex-1 bg-chalky p-3.5">
+        <div hidden={isMinimized} className="flex-1 bg-paper p-3.5">
           {children}
         </div>
       </div>

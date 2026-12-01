@@ -14,12 +14,12 @@ export const neuBoxVariants = cva('overflow-hidden border-bunker', {
       xl: 'rounded-md border-[3.5px] shadow-neu-6',
     },
     tone: {
-      portage: 'bg-portage',
-      chalky: 'bg-chalky',
+      chrome: 'bg-chrome',
+      paper: 'bg-paper',
       white: 'bg-pure-white',
     },
   },
-  defaultVariants: { size: 'md', tone: 'portage' },
+  defaultVariants: { size: 'md', tone: 'chrome' },
 });
 
 export type NeuBoxVariants = VariantProps<typeof neuBoxVariants>;

@@ -38,7 +38,7 @@ export const PageWindow = ({
   const [isMaximized, setIsMaximized] = useState(false);
 
   return (
-    <main className={cx('flex flex-1 flex-col bg-my-white', !isMaximized && 'p-4')}>
+    <main className={cx('flex flex-1 flex-col bg-surface', !isMaximized && 'p-4')}>
       <div
         className={cx(
           neuBoxVariants({ size: 'xl' }),
@@ -84,7 +84,7 @@ export const PageWindow = ({
           <div hidden={isMinimized}>{toolbar}</div>
         </header>
 
-        <div hidden={isMinimized} className="flex flex-1 flex-col bg-chalky md:flex-row">
+        <div hidden={isMinimized} className="flex flex-1 flex-col bg-paper md:flex-row">
           {children}
         </div>
 

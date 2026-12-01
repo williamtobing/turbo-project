@@ -46,7 +46,7 @@ const HomePage = () => (
       }}
     />
 
-    <main className="bg-my-white">
+    <main className="bg-surface">
       <div className="mx-auto max-w-7xl space-y-8 pt-4 pb-12">
         <Hero />
 

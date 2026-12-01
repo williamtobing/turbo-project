@@ -17,7 +17,7 @@ const ObserverStub = function () {
 };
 
 /** `<prefix><Name>_<Page>`, with the prefixes this site uses */
-const TEST_ID_PATTERN = /^(btn|lnk|chk)[A-Z][A-Za-z0-9]*_[A-Z][A-Za-z0-9]*$/;
+const TEST_ID_PATTERN = /^(btn|lnk|chk|rbtn)[A-Z][A-Za-z0-9]*_[A-Z][A-Za-z0-9]*$/;
 
 describe('data-testid convention', () => {
   beforeEach(() => {

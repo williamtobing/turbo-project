@@ -4,6 +4,7 @@ import { Plus_Jakarta_Sans } from 'next/font/google';
 
 import { baseOpenGraph } from '~/config/metadata';
 import { siteConfig } from '~/config/site';
+import { defaultThemeId, themeInitScript } from '~/config/themes';
 import { profile } from '~/content/profile';
 
 import '~/app/styles.css';
@@ -39,9 +40,18 @@ export const viewport: Viewport = {
 
 type RootLayoutProps = Readonly<{ children: ReactNode }>;
 
+/**
+ * `data-theme` picks the colours (see `styles.css`). The server always renders the default; the
+ * script, first thing in the body, swaps in the visitor's remembered choice before anything is
+ * painted. That makes the attribute differ from what React rendered, on purpose, hence
+ * `suppressHydrationWarning` (it covers this one element's attributes only).
+ */
 const RootLayout = ({ children }: RootLayoutProps) => (
-  <html lang={siteConfig.locale}>
-    <body className={`${jakarta.variable} font-sans antialiased`}>{children}</body>
+  <html lang={siteConfig.locale} data-theme={defaultThemeId} suppressHydrationWarning>
+    <body className={`${jakarta.variable} font-sans antialiased`}>
+      <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      {children}
+    </body>
   </html>
 );
 

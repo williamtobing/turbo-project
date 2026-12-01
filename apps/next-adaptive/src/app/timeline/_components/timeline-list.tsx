@@ -40,7 +40,7 @@ export const TimelineList = ({ items }: TimelineListProps) => (
         const isCurrent = item.end === null;
 
         return (
-          <tr key={item.id} className="border-b border-bunker/20 hover:bg-pure-white/50">
+          <tr key={item.id} className="border-b border-bunker/20 hover:bg-bunker/10">
             <th scope="row" className={cn(cellClassName, 'font-semibold')}>
               <span className="flex gap-1.5">
                 {/* An entry without an organisation is the years of study */}

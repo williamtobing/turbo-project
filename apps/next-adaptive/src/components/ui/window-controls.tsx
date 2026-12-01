@@ -49,7 +49,7 @@ const boxClassName = 'border-bunker flex items-center justify-center rounded-sm 
 
 /** A control that does something lifts on hover and presses in when clicked */
 const interactiveClassName =
-  'bg-portage cursor-pointer transition-colors duration-150 motion-reduce:transition-none hover:bg-chalky active:translate-x-px active:translate-y-px';
+  'bg-chrome cursor-pointer transition-colors duration-150 motion-reduce:transition-none active:translate-x-px active:translate-y-px';
 
 /**
  * The minimise, maximise and close boxes of a window title bar.
@@ -95,7 +95,9 @@ export const WindowControls = ({
           boxClassName,
           sizeClassName,
           interactiveClassName,
-          key === 'close' && 'hover:bg-daisy-bush hover:text-pure-white'
+          // Exactly one hover fill per box. `cx` keeps both of two `hover:bg-*` classes, and which
+          // one wins is then decided by their order in the stylesheet, not here.
+          key === 'close' ? 'hover:bg-daisy-bush hover:text-pure-white' : 'hover:bg-paper'
         );
         const label = <span className="sr-only">{control.label}</span>;
 
