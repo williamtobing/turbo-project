@@ -8,18 +8,19 @@ are in [../AGENTS.md](../AGENTS.md) and [../README.md](../README.md).
 
 ## 1. Where things stand
 
-| What           | State                                                                                     |
-| -------------- | ----------------------------------------------------------------------------------------- |
-| Repository     | `williamtobing/turbo-project` on GitHub (public). It builds https://www.williamtobing.com |
-| Local clone    | `~/Code/_dash/turbo-project` (`~/Code/_dash` is only a folder that holds repos)           |
-| Branch         | `hot-main/FE-030`, cut from `main` at `9e5375e`                                           |
-| Pushed?        | **No.** Nothing is pushed, there is no pull request, and nothing is deployed              |
-| Live site      | Still the old version (what `main` builds)                                                |
-| Checks         | `prettier --check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` all pass     |
-| Verified where | Locally, in Chromium only. No Vercel deploy and no GitHub Actions run has happened yet    |
+| What           | State                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repository     | `williamtobing/turbo-project` on GitHub (public). It builds https://www.williamtobing.com                                                                                                    |
+| Local clone    | `~/Code/_dash/turbo-project` (`~/Code/_dash` is only a folder that holds repos)                                                                                                              |
+| Branch         | `hot-main/FE-030`, cut from `main` at `9e5375e`                                                                                                                                              |
+| Pushed?        | Yes, on 2 December 2026, with a [pull request](https://github.com/williamtobing/turbo-project/pull/30) into `main`. **Not merged**, so nothing is on the live site                           |
+| Live site      | Still the old version (what `main` builds)                                                                                                                                                   |
+| Checks         | `prettier --check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` all pass                                                                                                        |
+| Verified where | Locally, in Chromium only. On GitHub the first CI run passed, and the first Vercel preview build passed and serves every page prerendered. Nothing was looked at in a browser on the preview |
 
-The owner checks the result locally first. **Do not push, open a pull request or merge until he
-asks.** When he does, follow section 6.
+The owner checked the result locally and then asked for the push and the pull request. **Do not
+merge or deploy until he asks**, and push further commits only when he asks. Section 6 has the
+steps that are left.
 
 ## 2. What the owner asked for, in order
 
@@ -202,15 +203,20 @@ Ask him before changing or publishing any of these.
 ## 6. How to ship it (only when he asks)
 
 1. Settle section 5, at least item 1.
-2. `git push -u origin hot-main/FE-030`, then open a pull request into `main`.
-3. Watch the CI run (format, lint, typecheck, test, build). It has never run before.
-4. Read the Vercel preview build log. Expect it to detect `pnpm-lock.yaml` version 9 and pnpm 10.
+2. `git push -u origin hot-main/FE-030`, then open a pull request into `main`. Done on 2 December
+   2026: https://github.com/williamtobing/turbo-project/pull/30. Step 1 was not settled first, so it still stands before a merge.
+3. Watch the CI run (format, lint, typecheck, test, build). Its first run, on the pull request,
+   passed in 52 seconds.
+4. The Vercel preview build passed on the first try (2 December 2026); its log was not read. If
+   a later one fails, read the Vercel preview build log. Expect it to detect `pnpm-lock.yaml` version 9 and pnpm 10.
    If the install fails, check the project settings: Root Directory `apps/next-adaptive`, and
    **"Include files outside the root directory in the Build Step" must be on**, because the
    lockfile and `tooling/*` now sit above the app folder. Remove any install or build command
    override that is not pnpm or turbo based.
 5. On the preview deployment: view the page source (it should contain the text), check the
-   response is cached, and paste the URL into a link-preview checker for the share image.
+   response is cached, and paste the URL into a link-preview checker for the share image. The first
+   two were checked on 2 December 2026 and hold; the link-preview checker and a look at the
+   preview in a browser are still to do. The address is in Vercel's comment on the pull request.
 6. Merge. To roll back, revert the merge commit or promote the previous deployment in Vercel.
 
 ## 7. What could come next
@@ -329,5 +335,5 @@ Roughly by value. None of these was asked for unless marked.
 A prompt that works:
 
 > Read `docs/HANDOFF.md`, `AGENTS.md` and `README.md` in `~/Code/_dash/turbo-project`, then
-> `git log --oneline main..HEAD` and `git status`. We are on branch `hot-main/FE-030`. Do not push
-> or open a pull request unless I say so. Next I want: _(your request)_.
+> `git log --oneline main..HEAD` and `git status`. We are on branch `hot-main/FE-030`, which is pushed
+> and has an open pull request into `main`. Do not push or merge unless I say so. Next I want: _(your request)_.

@@ -5,8 +5,8 @@ live site runs) and the branch `hot-main/FE-030`. It is a reference: read the su
 pictures, then go to the section you need.
 
 - **Before** means `main`. Read any old file with `git show main:<path>`.
-- **After** means the branch. Sizes are measured on a local production build; nothing has been
-  deployed, so nothing here was measured on Vercel or on a real device.
+- **After** means the branch. Sizes are measured on a local production build, not on Vercel or on a real device. The
+  branch was pushed and a pull request opened on 2 December 2026; it is not merged.
 - For what was asked, what is still open and how to continue the work, see [HANDOFF.md](HANDOFF.md).
 - Changes made after this record was first written are in
   [section 10](#10-changes-since-this-record-was-first-written). Where it differs from sections 1 to
@@ -62,6 +62,7 @@ Oldest first. Later documentation commits come after these.
 | `e23d608` | docs: record the two window pages and their folder-style design             |
 | `a4d2ff7` | feat: let visitors pick a colour theme made from the palette                |
 | `3410bd4` | docs: record the colour themes and how to add one                           |
+| `1ccbce3` | docs: note that the owner approved the five themes                          |
 
 ### Pictures
 
@@ -3393,6 +3394,36 @@ What no section could establish, because the branch has not been pushed or deplo
 
 Each later change gets an entry here: what changed, the before and after, and which earlier
 statements it replaces. Newest first.
+
+### 2 December 2026: pushed, with a pull request; the first CI run and the first Vercel build
+
+No change to the site's code. The owner checked the result locally and asked for the push and the
+pull request: https://github.com/williamtobing/turbo-project/pull/30. It is not merged, so the live site is still the old version.
+
+| Item                             | Before                                      | After                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The branch                       | Local only: no upstream and no pull request | `origin/hot-main/FE-030`, 19 commits ahead of `main` when the pull request was opened, with `main` unchanged since the branch was cut. GitHub reports it mergeable without conflicts                                                                                                                                                                                                                                                                           |
+| The CI workflow                  | Had never run                               | Its first run passed: the job "Lint, typecheck, test and build" took 52 seconds                                                                                                                                                                                                                                                                                                                                                                                |
+| Vercel                           | Had never built this code                   | The preview build passed on the first try. Its log was not read; that the install and the build went through says the project's settings fit the new layout (the lockfile and `tooling/*` above the app folder, pnpm 10, Node 26)                                                                                                                                                                                                                              |
+| The preview deployment           | n/a                                         | `/`, `/about`, `/projects` and `/timeline` answer 200 from Vercel's prerender cache (`x-vercel-cache: PRERENDER`). The source of `/` is 251 kB and holds the page: 19 headings, 22 links, the five theme radio buttons and the start-up script. An unknown address answers 404 with the 404 page. `/sitemap.xml` is served, and `/opengraph-image` is a PNG of 48,293 bytes, the size of the local one. Its address is in Vercel's comment on the pull request |
+| Other checks on the pull request | n/a                                         | A secret scan (GitGuardian) passed                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| The live site                    | The old version                             | The same: nothing changes there until the pull request is merged                                                                                                                                                                                                                                                                                                                                                                                               |
+
+#### Earlier statements this replaces
+
+- Section 2 ("Not changed, and still open") and section 6.7: "the CI workflow has never run" and "no Vercel deployment has been
+  built with the new toolchain". Both have happened once, and passed.
+- Section 7.2: the row "Nothing has run outside this machine".
+- Section 7.4, the checklist: step 2 (commit this document) and step 3 (push and open a pull
+  request) are done, step 4 (the CI run) passed, and steps 5 and 6 are done in part, as the table
+  says. Step 1 (the open content questions) was not settled before the push and still stands
+  before a merge. Steps 7 to 9 (merge, check production, roll back) are untouched.
+
+#### Still open
+
+- On the preview, nothing was looked at in a browser: no click-through, no other browser, no real
+  phone, and no link-preview checker for the share image. Only the responses were read.
+- The Vercel build log was not read.
 
 ### 2 December 2026: five colour themes from the one palette
 
