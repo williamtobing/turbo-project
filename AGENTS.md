@@ -40,3 +40,6 @@ All six checks must pass before a commit. Do not disable a lint rule to get arou
 7. This repository and the site are public. Nothing from the owner's employer beyond what the site
    already says: no internal codenames, client names or ticket details.
 8. Conventional Commits. Never push, open a pull request, merge or deploy unless the owner asks.
+9. Update the documents with every change, in the same piece of work: `README.md`,
+   `docs/HANDOFF.md`, and a dated entry in section 10 of `docs/SITE-REWRITE-2026-12.md`. Give each
+   feature its own commit.

@@ -39,6 +39,11 @@ asks.** When he does, follow section 6.
    - Make the window-style cards more interactive: hover on the title-bar buttons, a pop-up
      dialog window when maximise is pressed, dragging the window, "a good fit, enough variation".
 4. **This document**: a guide so the work can continue with any other AI agent.
+5. **Revamp the phone's screen.** Greet the visitor the way a new phone's first screen does: an
+   endless rotation of "hello" in many languages, and, for variety, hello in TypeScript,
+   JavaScript, CSS and HTML, the languages he works in. On a commit of its own.
+6. **Keep every document up to date with each new change.** This is a standing rule, not a
+   one-off: see section 8.
 
 He prefers recommendations backed by official documentation and evidence over opinion.
 
@@ -69,19 +74,29 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 - Accessibility, metadata and performance work: real links and buttons, keyboard and focus
   handling, pause control on the marquee, reduced-motion support, per-page canonical URLs, a
   generated share image, sitemap, robots, structured data, a 404 page.
-- Tests with Vitest (76 at the time of writing), a CI workflow, a README.
+- Tests with Vitest (79 at the time of writing), a CI workflow, a README.
 - An independent review of the rewrite produced 67 verified findings, none blocking. All were
   fixed except the ones that are the owner's decision (section 5) and a few optional refactors.
 
 **After his feedback (three later commits)**
 
-- `fix:` a filter that drops the 3D runtime's reports about layers it cannot draw. Those 117
-  `console.error` calls were the "6 Issues". See `src/lib/unsupported-layer-reports.ts`.
+- `fix:` a filter that dropped the 3D runtime's reports about layers it could not draw (the 117
+  `console.error` calls behind the "6 Issues"). It was removed again together with the 3D scene.
 - `feat:` the About text says "6+ years of professional experience".
 - `feat:` working window buttons. Cards minimise, pop out into a draggable native `<dialog>`, and
   close into a "Reopen" placeholder. The About window folds, fills the screen, and its close
   button leads home. See `src/components/ui/window-card.tsx`, `page-window.tsx` and
   `window-controls.tsx`.
+
+**The phone's screen (one commit, `feat: greet visitors on the phone with a rotating hello`)**
+
+- The phone on the desktop layout says hello in rotation: 18 spoken languages set large, and
+  TypeScript, JavaScript, CSS and HTML as a few lines in a small editor window. It has a pause
+  button and starts paused with "reduce motion". See `src/content/greetings.ts` and
+  `src/app/_components/hello-screen.tsx`.
+- It replaces the 3D scene. Gone with it: the two Spline packages (about 2 MB of JavaScript from a
+  CDN), the error boundary around the scene, and the console filter. The site now loads nothing
+  from other hosts.
 
 **Documents**
 
@@ -93,20 +108,20 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 
 Change these only with a reason; each was checked.
 
-| Decision                                                    | Why                                                                                                                            |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| One responsive tree, no user-agent split                    | The split forced client-only rendering, duplicated every page, and broke tablets and unknown devices                           |
-| Versions mirror his own current project template            | That template is his written standard (Next 16, React 19, Tailwind 4, TypeScript 6, ESLint 9, Turborepo 2, Vitest)             |
-| pnpm **10**, not 12 as in his template                      | Vercel's build image always has pnpm 6–10; 11 and 12 only where present. pnpm 12 writes a lockfile that older pnpm cannot read |
-| TypeScript 6, not 7                                         | typescript-eslint 8 does not support TypeScript 7 yet                                                                          |
-| Node from `engines` (`26.x`) in the app's `package.json`    | Vercel reads `engines` from the project's Root Directory, and has retired Node 18 and 20                                       |
-| Keep the workspace and the folder name `apps/next-adaptive` | The Vercel project's Root Directory points at that folder. Renaming it breaks the deploy                                       |
-| `cn` on the server, `cx` in Client Components               | `cn` (class merging with conflict resolution) carries about 25 kB gzip of tables; nothing on the client needs it               |
-| Content reaches Client Components as props                  | Importing `~/content/*` in a Client Component pulls Zod into the browser bundle                                                |
-| Icons generated from Remix Icon 3.5.0                       | Same glyphs the old site pasted by hand, Apache 2.0 licence, reproducible with `pnpm --filter next-adaptive icons`             |
-| Brand logos as static SVG files                             | The marquee shows each twice and the page payload repeats markup; inlining them made the HTML 374 kB                           |
-| A console filter for the 3D scene                           | The scene file itself contains layers the runtime cannot draw. Only re-exporting the scene removes the cause                   |
-| Employer work described at CV level only                    | The site and the repo are public; the employer's repositories are private                                                      |
+| Decision                                                    | Why                                                                                                                                          |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| One responsive tree, no user-agent split                    | The split forced client-only rendering, duplicated every page, and broke tablets and unknown devices                                         |
+| Versions mirror his own current project template            | That template is his written standard (Next 16, React 19, Tailwind 4, TypeScript 6, ESLint 9, Turborepo 2, Vitest)                           |
+| pnpm **10**, not 12 as in his template                      | Vercel's build image always has pnpm 6–10; 11 and 12 only where present. pnpm 12 writes a lockfile that older pnpm cannot read               |
+| TypeScript 6, not 7                                         | typescript-eslint 8 does not support TypeScript 7 yet                                                                                        |
+| Node from `engines` (`26.x`) in the app's `package.json`    | Vercel reads `engines` from the project's Root Directory, and has retired Node 18 and 20                                                     |
+| Keep the workspace and the folder name `apps/next-adaptive` | The Vercel project's Root Directory points at that folder. Renaming it breaks the deploy                                                     |
+| `cn` on the server, `cx` in Client Components               | `cn` (class merging with conflict resolution) carries about 25 kB gzip of tables; nothing on the client needs it                             |
+| Content reaches Client Components as props                  | Importing `~/content/*` in a Client Component pulls Zod into the browser bundle                                                              |
+| Icons generated from Remix Icon 3.5.0                       | Same glyphs the old site pasted by hand, Apache 2.0 licence, reproducible with `pnpm --filter next-adaptive icons`                           |
+| Brand logos as static SVG files                             | The marquee shows each twice and the page payload repeats markup; inlining them made the HTML 374 kB                                         |
+| The phone shows rotating greetings instead of the 3D scene  | The owner asked for it. It also removed about 2 MB of third-party JavaScript, the site's only requests to other hosts, and the console noise |
+| Employer work described at CV level only                    | The site and the repo are public; the employer's repositories are private                                                                    |
 
 ## 5. Still the owner's decision
 
@@ -123,6 +138,8 @@ Ask him before changing or publishing any of these.
    Developer and Design Systems replaced UI Designer and Web Designer), the tech stack, and the
    tools (VS Code was removed because it is not installed on his machine).
 5. **"College, Aug 2017 – Aug 2020"** was carried over from the old site; LinkedIn did not confirm it.
+6. **The list of greetings** in `src/content/greetings.ts` was chosen by the agent. It includes
+   "Horas" (Batak) as a guess at a personal touch; remove or reorder anything that does not fit.
 
 ## 6. How to ship it (only when he asks)
 
@@ -144,12 +161,11 @@ Roughly by value. None of these was asked for unless marked.
 
 **Finish what is open**
 
-- The review of the window feature left three things open on purpose (section 8 of
+- The review of the window feature left two things open on purpose (section 8 of
   `SITE-REWRITE-2026-12.md`): each card adds three buttons to the tab order (39 on the home page),
-  moving the pop-up is pointer-only, and the console filter stays on while the 3D scene is shown.
-- Re-export the Spline scene without its "Drawing" layers, then delete
-  `src/lib/unsupported-layer-reports.ts`, its test, its use in `spline-scene.tsx` and the
-  `no-console` exception in `apps/next-adaptive/eslint.config.ts`.
+  and moving the pop-up is pointer-only.
+- The phone's greeting is only on the desktop layout, as the phone itself is. Showing it on small
+  screens too would need a design for it.
 - Replace the plain-text AMODA and Nomadden tiles with real logos, if he may use them. Put the SVG
   in `src/assets/brands/`, add it to `index.ts`, and use it in `src/app/_components/brand-strip.tsx`.
 
@@ -167,7 +183,7 @@ Roughly by value. None of these was asked for unless marked.
   404 page. Visual regression screenshots at 390, 768, 1024 and 1440 px.
 - Test in Safari and Firefox and with a screen reader. Nothing but Chromium was used so far.
 - Dependabot or Renovate, so versions do not freeze again as they did from 2023 to 2026.
-- Security headers (a Content-Security-Policy needs care: the 3D scene loads from Spline's CDN).
+- Security headers (a Content-Security-Policy is simple now: the site loads nothing from other hosts).
 
 **Upgrades to revisit later**
 
@@ -207,6 +223,13 @@ Roughly by value. None of these was asked for unless marked.
   `vercel`.
 - Branch from `main`; the repo's history uses names like `hot-main/FE-030`.
 - Never push, open a pull request, merge or deploy without his say-so.
+
+**Documents**
+
+- Update the documents with every change, in the same piece of work: `README.md`, this file
+  (sections 1 to 3 and 7), and a dated entry in section 10 of `SITE-REWRITE-2026-12.md` with the
+  before and after. Refresh the pictures if the page looks different.
+- Give each feature its own commit, apart from earlier work.
 
 **Privacy**
 

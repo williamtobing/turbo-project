@@ -68,6 +68,7 @@ instead of reaching the site.
 - `profile.ts`: the greeting, the roles, the About text and the footer note.
 - `navigation.ts`: the pages of the site and the links to my profiles.
 - `site-history.ts`: the earlier versions of this site and the paragraph about them.
+- `greetings.ts`: the hellos on the phone's screen, in spoken languages and in code.
 
 Short interface labels (section headings, "Hi there,", button names) stay in the components.
 
@@ -78,11 +79,21 @@ Short interface labels (section headings, "Hi there,", button names) stay in the
 - Type imports inline: `import { type Foo, bar } from '...'`.
 - Named exports; default exports only where Next.js needs them (page, layout).
 - Server Components by default. `'use client'` only on the leaves that need the browser
-  (menu drawer, carousel, 3D scene). Those join classes with `cx`; `cn`, which also resolves
+  (menu drawer, carousel, window cards, the phone's greeting). Those join classes with `cx`; `cn`, which also resolves
   conflicting classes, stays on the server because its tables are heavy.
 - Interactive elements get a `data-testid`: `<prefix><Name>_<Page>`, such as `btnMenu_Home`
   (`btn` button, `lnk` link, `chk` checkbox). A test checks every page for it.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org); a hook checks them.
+
+## Keeping the documents current
+
+Every change updates the documents in the same piece of work, and every feature gets its own commit.
+
+- `README.md` (this file): commands, layout, the content files, the code style.
+- `docs/HANDOFF.md`: what was asked for, what was done, what is still open, what could come next.
+- `docs/SITE-REWRITE-2026-12.md`: add a dated entry to section 10 with the before and after, and
+  say which earlier statements it replaces. Refresh the pictures in `docs/images` if the page
+  looks different.
 
 ## Credits
 
@@ -90,4 +101,3 @@ Short interface labels (section headings, "Hi there,", button names) stay in the
 - Technology and tool marks: [Simple Icons](https://simpleicons.org), CC0 1.0. The brands they
   show belong to their owners.
 - Company and product logos are trademarks of their owners, shown to say where I have worked.
-- 3D scene on the phone: made with [Spline](https://spline.design).

@@ -8,32 +8,37 @@ pictures, then go to the section you need.
 - **After** means the branch. Sizes are measured on a local production build; nothing has been
   deployed, so nothing here was measured on Vercel or on a real device.
 - For what was asked, what is still open and how to continue the work, see [HANDOFF.md](HANDOFF.md).
+- Changes made after this record was first written are in
+  [section 10](#10-changes-since-this-record-was-first-written). Where it differs from sections 1 to
+  9, section 10 is right. The summary and the pictures below are kept current.
 
 ## Summary
 
-|                               | Before                                                                     | After                                                                                                                                     |
-| ----------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| What the server sends for `/` | A spinner. 28,032 bytes; with JavaScript off: 0 headings, 0 links, 0 words | The whole page. 222 kB (47 kB gzip); with JavaScript off: 19 headings, 20 links, about 1,010 words                                        |
-| How pages are rendered        | On every request (`no-store`), then again in the browser                   | Once, at build time; every route is static and cacheable                                                                                  |
-| Layout for phone and desktop  | Two copies of every page, picked from the user agent in the browser        | One responsive tree per page, CSS breakpoints                                                                                             |
-| First-load JavaScript         | 179 kB for `/`, 154 kB for `/about` (Next 14's own figure)                 | 160 kB for `/`, 140 kB for `/about` (gzip sum of the scripts the HTML references; counted differently, so not a like-for-like comparison) |
-| Framework                     | Next.js 14.2.4 (an unsupported release line), React 18                     | Next.js 16.4.6, React 19                                                                                                                  |
-| Styling                       | Tailwind CSS 3, JavaScript config                                          | Tailwind CSS 4, theme in CSS                                                                                                              |
-| Language and lint             | TypeScript 5.1; ESLint 8 with `.eslintrc`                                  | TypeScript 6.0; ESLint 9 flat config with type-checked rules, zero warnings allowed                                                       |
-| Workspace                     | pnpm 8, Turborepo 1, no Node pin, two lockfiles                            | pnpm 10, Turborepo 2, Node 26, one lockfile, one version catalog, shared config in `tooling/*`                                            |
-| Tests and CI                  | None                                                                       | 76 unit and component tests; a workflow that checks format, lint, types, tests and build                                                  |
-| Commit hooks                  | Present but not executable, so they never ran                              | Run ESLint and Prettier on staged files and check the commit message                                                                      |
-| Content                       | Frozen in August 2023 ("Juragan Material, Feb 2023 - Present")             | December 2026, from LinkedIn and recent work; kept as data validated at build time                                                        |
-| Navigation                    | Double-click handlers on `div`s and `window.open`                          | Links and buttons; keyboard and screen-reader support                                                                                     |
-| Window title-bar buttons      | Decoration                                                                 | Work: minimise, pop out into a draggable window, close and reopen                                                                         |
-| Search and sharing            | One static metadata object; 120x120 share image                            | Per-page titles and canonical URLs, 1200x630 share image, sitemap, robots, structured data, 404 page                                      |
-| Console in development        | "6 Issues" (117 errors from the 3D scene)                                  | None                                                                                                                                      |
+|                                    | Before                                                                     | After                                                                                                                                     |
+| ---------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| What the server sends for `/`      | A spinner. 28,032 bytes; with JavaScript off: 0 headings, 0 links, 0 words | The whole page. 240 kB (49 kB gzip); with JavaScript off: 19 headings, 20 links, about 1,080 words                                        |
+| How pages are rendered             | On every request (`no-store`), then again in the browser                   | Once, at build time; every route is static and cacheable                                                                                  |
+| Layout for phone and desktop       | Two copies of every page, picked from the user agent in the browser        | One responsive tree per page, CSS breakpoints                                                                                             |
+| First-load JavaScript              | 179 kB for `/`, 154 kB for `/about` (Next 14's own figure)                 | 156 kB for `/`, 139 kB for `/about` (gzip sum of the scripts the HTML references; counted differently, so not a like-for-like comparison) |
+| Framework                          | Next.js 14.2.4 (an unsupported release line), React 18                     | Next.js 16.4.6, React 19                                                                                                                  |
+| Styling                            | Tailwind CSS 3, JavaScript config                                          | Tailwind CSS 4, theme in CSS                                                                                                              |
+| Language and lint                  | TypeScript 5.1; ESLint 8 with `.eslintrc`                                  | TypeScript 6.0; ESLint 9 flat config with type-checked rules, zero warnings allowed                                                       |
+| Workspace                          | pnpm 8, Turborepo 1, no Node pin, two lockfiles                            | pnpm 10, Turborepo 2, Node 26, one lockfile, one version catalog, shared config in `tooling/*`                                            |
+| Tests and CI                       | None                                                                       | 79 unit and component tests; a workflow that checks format, lint, types, tests and build                                                  |
+| Commit hooks                       | Present but not executable, so they never ran                              | Run ESLint and Prettier on staged files and check the commit message                                                                      |
+| Content                            | Frozen in August 2023 ("Juragan Material, Feb 2023 - Present")             | December 2026, from LinkedIn and recent work; kept as data validated at build time                                                        |
+| Navigation                         | Double-click handlers on `div`s and `window.open`                          | Links and buttons; keyboard and screen-reader support                                                                                     |
+| Window title-bar buttons           | Decoration                                                                 | Work: minimise, pop out into a draggable window, close and reopen                                                                         |
+| Search and sharing                 | One static metadata object; 120x120 share image                            | Per-page titles and canonical URLs, 1200x630 share image, sitemap, robots, structured data, 404 page                                      |
+| Console in development             | "6 Issues" (117 errors from the 3D scene)                                  | None                                                                                                                                      |
+| On the phone's screen              | A 3D scene, with about 2 MB of JavaScript fetched from another host        | "Hello" in 18 spoken and 4 programming languages, in rotation, with a pause button                                                        |
+| Requests to other hosts on a visit | Cloudinary (logo images) and Spline (the 3D scene)                         | None                                                                                                                                      |
 
 The whole diff, without the lockfile and this folder: 179 files changed, 4485 insertions(+), 6538 deletions(-).
 
 ### Commits on the branch
 
-Oldest first. The commit that adds this document comes after these.
+Oldest first. Later documentation commits come after these.
 
 | Commit    | Subject                                                                     |
 | --------- | --------------------------------------------------------------------------- |
@@ -45,6 +50,9 @@ Oldest first. The commit that adds this document comes after these.
 | `9feff30` | feat: make the window title-bar buttons work                                |
 | `0f7e997` | docs: add a handoff guide for continuing the work with any agent            |
 | `02ed141` | fix: tighten the pop-up window after review                                 |
+| `52570ba` | docs: add the before/after record of the rewrite                            |
+| `397fa3b` | docs: bring the test counts in the change record up to date                 |
+| `f2e42b1` | feat: greet visitors on the phone with a rotating hello                     |
 
 ### Pictures
 
@@ -56,6 +64,12 @@ Oldest first. The commit that adds this document comes after these.
 | About, phone             | ![](images/site-rewrite/before-about-mobile.jpg)       | ![](images/site-rewrite/after-about-mobile.jpg)       |
 | Home with JavaScript off | ![](images/site-rewrite/before-without-javascript.jpg) | ![](images/site-rewrite/after-without-javascript.jpg) |
 | Share image              | ![](images/site-rewrite/before-share-image.png)        | ![](images/site-rewrite/after-share-image.png)        |
+
+The phone's screen, on a spoken greeting and on a code greeting:
+
+|                                                   |                                                        |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| ![](images/site-rewrite/after-phone-greeting.jpg) | ![](images/site-rewrite/after-phone-code-greeting.jpg) |
 
 New in the after version:
 
@@ -78,6 +92,7 @@ New in the after version:
 - [7. Defects fixed, what is left, and how to check and ship it](#7-defects-fixed-what-is-left-and-how-to-check-and-ship-it)
 - [8. Review of the interactive windows](#8-review-of-the-interactive-windows)
 - [9. How this document was made](#9-how-this-document-was-made)
+- [10. Changes since this record was first written](#10-changes-since-this-record-was-first-written)
 
 ## 1. Rendering and architecture
 
@@ -3345,3 +3360,84 @@ What no section could establish, because the branch has not been pushed or deplo
 - whether the CI workflow passes on GitHub's runners;
 - anything in Safari, Firefox, on a real phone, or with a screen reader;
 - field or throttled performance figures for either version.
+
+## 10. Changes since this record was first written
+
+Each later change gets an entry here: what changed, the before and after, and which earlier
+statements it replaces. Newest first.
+
+### 2 December 2026: the phone says hello
+
+Commit `f2e42b1`, "feat: greet visitors on the phone with a rotating hello". The owner asked for
+the phone's screen to greet the visitor the way a new phone's first screen does: "hello" in many
+languages, one after another, without end, with hello in TypeScript, JavaScript, CSS and HTML mixed
+in. It replaces the 3D scene that sections 1 to 9 describe.
+
+![The phone on a spoken greeting](images/site-rewrite/after-phone-greeting.jpg)
+![The phone on a code greeting](images/site-rewrite/after-phone-code-greeting.jpg)
+
+| Item                         | Before (as sections 1 to 9 describe)                                                | After                                                                                                                                                                                                                                                  |
+| ---------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| On the phone's screen        | A 3D character drawn by the Spline runtime (`src/app/_components/spline-scene.tsx`) | One greeting at a time (`src/app/_components/hello-screen.tsx`)                                                                                                                                                                                        |
+| What it says                 | Nothing                                                                             | 22 greetings: 18 spoken languages (English, Indonesian, Japanese, Batak, Spanish, Korean, French, Chinese, German, Hindi, Italian, Arabic, Portuguese, Russian, Thai, Vietnamese, Turkish, Filipino) and 4 in code (TypeScript, JavaScript, CSS, HTML) |
+| Where the text lives         | A scene URL in the component                                                        | `src/content/greetings.ts`, validated by Zod                                                                                                                                                                                                           |
+| How a greeting looks         | n/a                                                                                 | Spoken: the word at 60px, alternately purple and near-black, with the language's English name under it. Code: a few lines in a small editor window titled `hello.ts`, `hello.js`, `hello.css` or `hello.html`                                          |
+| Timing                       | The scene animated continuously                                                     | A word stays 2.2 s, code 4.2 s; a 700 ms fade between them                                                                                                                                                                                             |
+| Pause                        | None                                                                                | A pause/play button on the screen (`btnPauseGreetings_Home`), as WCAG 2.2.2 asks of content that keeps changing                                                                                                                                        |
+| Reduced motion               | The phone was hidden altogether                                                     | The phone is shown; the rotation starts paused and, if played, changes without a fade                                                                                                                                                                  |
+| Without JavaScript           | An empty screen                                                                     | "Hello", "English"                                                                                                                                                                                                                                     |
+| Screens below `lg` (1024px)  | No phone                                                                            | No phone (unchanged)                                                                                                                                                                                                                                   |
+| Assistive technology         | The whole phone was `aria-hidden`                                                   | The frame and the rotation are hidden; one sentence says "Hello, in 22 languages."; the button has a name that follows its state. Spoken greetings carry `lang` and `dir`                                                                              |
+| JavaScript for it            | The Spline runtime, about 2 MB, fetched on demand from another host                 | Part of the page's own script; the build has 11 script files in total                                                                                                                                                                                  |
+| Requests to other hosts      | The scene file and the runtime's WebAssembly, from Spline's hosts                   | None. A desktop visit to the built site requested nothing outside its own origin                                                                                                                                                                       |
+| If it fails to load          | An error boundary showed the site's mark instead                                    | Nothing to fail                                                                                                                                                                                                                                        |
+| Console                      | 117 reports from the runtime, hidden by a filter                                    | Nothing to report                                                                                                                                                                                                                                      |
+| Dependencies                 | `@splinetool/react-spline` 4.2.0, `@splinetool/runtime` 2.0.225                     | Removed                                                                                                                                                                                                                                                |
+| ESLint                       | A file-scoped exception to `no-console` for the filter                              | Removed; `no-console` has no exception                                                                                                                                                                                                                 |
+| Client Components            | `site-menu`, `carousel`, `window-card`, `page-window`, `spline-scene`               | `site-menu`, `carousel`, `window-card`, `page-window`, `hello-screen`                                                                                                                                                                                  |
+| Tests                        | 76 in 13 files                                                                      | 79 in 12 files                                                                                                                                                                                                                                         |
+| Home page HTML               | 222 kB                                                                              | 240 kB (49 kB gzip): all 22 greetings are in the markup                                                                                                                                                                                                |
+| First-load JavaScript (gzip) | 160 kB for `/`, 140 kB for `/about`                                                 | 156 kB for `/`, 139 kB for `/about`                                                                                                                                                                                                                    |
+
+#### The rules the content must keep
+
+`src/content/greetings.ts` fails `pnpm build` if:
+
+- the first greeting is not the English one (it is what shows before or without JavaScript);
+- there are fewer than two greetings;
+- a code greeting is in a language other than TypeScript, JavaScript, CSS or HTML, or its file is
+  not named `hello.<extension>`;
+- a line of a code greeting is longer than 36 characters, which is what fits the screen;
+- a spoken greeting has no language tag.
+
+#### Tests
+
+`src/app/_components/hello-screen.test.tsx` (7 tests, with fake timers): starts on the first
+greeting; moves on by itself and wraps round, with code staying longer; `lang` and `dir` on spoken
+greetings; code as a file in an editor window; pause and play; starting paused with reduced motion;
+hidden from the accessibility tree with one spoken summary. `src/content/content.test.ts` gained 7
+cases for the rules above. `spline-scene.test.tsx` (3 tests) and
+`unsupported-layer-reports.test.ts` (8 tests) were removed with the code they covered.
+
+#### Earlier statements this replaces
+
+- Section 1: the 3D scene as the one part not in the HTML; `spline-scene.tsx` in the list of Client
+  Components.
+- Section 2: the two `@splinetool` packages in the dependency tables; the `no-console` exception.
+- Section 3: "the phone mock-up and 3D scene", including the loading note, the error boundary and
+  its fallback mark, and the console filter.
+- Section 5: the Spline runtime under performance; the phone being hidden with reduced motion;
+  third-party requests.
+- Section 6: the one file allowed to use `console`; the rows for the two removed test files.
+- Section 7: the defects and limits about the 3D scene (its console errors, loading while hidden,
+  crashing the page on a failed download, the layers the runtime cannot draw) no longer apply,
+  because the scene is gone.
+- Section 8: finding 10, about the console filter, no longer applies.
+
+#### Still open
+
+- The list of languages was chosen by the agent, not by the owner. It includes "Horas" (Batak) as
+  a guess at a personal touch.
+- Only Latin text uses the site's font; other scripts use whatever font the visitor's system has.
+- The greeting is on the desktop layout only, because the phone is.
+- Checked in Chromium only.
