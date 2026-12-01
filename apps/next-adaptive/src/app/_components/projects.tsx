@@ -1,16 +1,8 @@
 import { WindowCard } from '~/components/ui/window-card';
 import { projects } from '~/content/projects';
-import { cn } from '~/lib/utils';
 
-type ProjectsProps = {
-  /** The page it is shown on, for `data-testid`s */
-  page?: string;
-  /** Spacing around the section; the home page's by default */
-  className?: string;
-};
-
-export const Projects = ({ page = 'Home', className = 'px-4' }: ProjectsProps) => (
-  <section aria-labelledby="projects-heading" className={cn('space-y-3', className)}>
+export const Projects = () => (
+  <section aria-labelledby="projects-heading" className="space-y-3 px-4">
     <h2 id="projects-heading" className="text-2xl font-bold underline md:text-3xl">
       Recent projects
     </h2>
@@ -21,7 +13,7 @@ export const Projects = ({ page = 'Home', className = 'px-4' }: ProjectsProps) =
           <WindowCard
             name={`${project.name}, ${project.kind.toLowerCase()}`}
             caption={`${project.kind} · ${project.period}`}
-            testId={{ name: project.id, page }}
+            testId={{ name: project.id, page: 'Home' }}
           >
             <article className="space-y-3">
               <h3 className="text-lg font-bold">

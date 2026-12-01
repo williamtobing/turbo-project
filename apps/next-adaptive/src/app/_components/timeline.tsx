@@ -6,14 +6,10 @@ import { cn } from '~/lib/utils';
 type TimelineProps = {
   /** Newest first */
   items: Experience[];
-  /** The page it is shown on, for `data-testid`s */
-  page?: string;
-  /** Spacing around the section; the home page's by default */
-  className?: string;
 };
 
-export const Timeline = ({ items, page = 'Home', className = 'px-4' }: TimelineProps) => (
-  <section aria-labelledby="timeline-heading" className={cn('space-y-3', className)}>
+export const Timeline = ({ items }: TimelineProps) => (
+  <section aria-labelledby="timeline-heading" className="space-y-3 px-4">
     <h2 id="timeline-heading" className="text-2xl font-bold underline md:text-3xl">
       Timeline
     </h2>
@@ -24,7 +20,7 @@ export const Timeline = ({ items, page = 'Home', className = 'px-4' }: TimelineP
 
         return (
           <li key={item.id}>
-            <WindowCard name={item.title} testId={{ name: `Timeline${item.id}`, page }}>
+            <WindowCard name={item.title} testId={{ name: `Timeline${item.id}`, page: 'Home' }}>
               <div className="space-y-1">
                 <div>
                   <h3 className="text-lg font-bold">{item.title}</h3>

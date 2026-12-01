@@ -45,6 +45,19 @@ describe('ExplorerWindow', () => {
     }
   );
 
+  it('shows a status bar only when it is given a status', () => {
+    const { unmount } = setup('/about');
+    expect(screen.queryByText('4 folders')).not.toBeInTheDocument();
+    unmount();
+
+    render(
+      <ExplorerWindow title="Field notes" page="Test" currentHref="/about" status="4 folders">
+        <p>Observed two herons.</p>
+      </ExplorerWindow>
+    );
+    expect(screen.getByText('4 folders')).toBeVisible();
+  });
+
   it('names its links for the page it is on', () => {
     setup('/about');
 

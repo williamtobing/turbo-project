@@ -17,24 +17,34 @@ type ExplorerWindowProps = {
   currentHref: string;
   /** What the right-hand pane shows */
   children: ReactNode;
+  /** A line for the bar along the bottom of the window, such as "4 folders" */
+  status?: string;
 };
 
 /**
  * A whole page drawn as a file-explorer window: title bar, a toolbar with a back button and an
- * address, a list of the site's pages to pick from, and the chosen page's content beside it.
+ * address, a list of the site's pages to pick from, the chosen page's content beside it, and
+ * optionally a status bar along the bottom.
  * Each entry of the list is a page of its own (a link), so every pane has an address, is in the
  * server-rendered HTML and works without JavaScript.
  *
  * The list stands at the side from the `md` breakpoint up; below it, it lies across the top and
  * wraps onto a second row, so the page being shown is never scrolled out of sight.
  */
-export const ExplorerWindow = ({ title, page, currentHref, children }: ExplorerWindowProps) => (
+export const ExplorerWindow = ({
+  title,
+  page,
+  currentHref,
+  children,
+  status,
+}: ExplorerWindowProps) => (
   // One viewport tall in total: the window takes whatever height the footer leaves
   <div className="flex min-h-dvh flex-col">
     <PageWindow
       title={title}
       page={page}
       closeHref="/"
+      statusBar={status}
       toolbar={
         <div className="flex gap-1 border-b-2 border-bunker p-1">
           <Link

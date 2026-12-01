@@ -40,11 +40,11 @@ describe('data-testid convention', () => {
     ['timeline', <TimelinePage key="timeline" />],
     ['not found', <NotFound key="not-found" />],
   ])(
-    'gives every link, button and input on the %s page a well-formed, unique id',
+    'gives every link, button, input and folder toggle on the %s page a well-formed, unique id',
     (_name, page) => {
       const { container } = render(page);
 
-      const controls = [...container.querySelectorAll('a, button, input')];
+      const controls = [...container.querySelectorAll('a, button, input, summary')];
       const ids = controls.map((control) => control.getAttribute('data-testid'));
 
       expect(controls.length).toBeGreaterThan(0);

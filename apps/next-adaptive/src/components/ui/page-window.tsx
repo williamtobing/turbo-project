@@ -12,6 +12,8 @@ type PageWindowProps = {
   /** The row under the title bar: back button, address bar */
   toolbar: ReactNode;
   children: ReactNode;
+  /** A short line for the bar along the bottom of the window: what the pane holds */
+  statusBar?: ReactNode;
   /** Where the close button leads: closing a page-sized window means leaving the page */
   closeHref: string;
   /** For `data-testid`s: `btnMinimize_<page>` and so on */
@@ -24,7 +26,14 @@ type PageWindowProps = {
  * it was opened from. It renders the page's `<main>`, because maximising removes that element's
  * padding.
  */
-export const PageWindow = ({ title, toolbar, children, closeHref, page }: PageWindowProps) => {
+export const PageWindow = ({
+  title,
+  toolbar,
+  children,
+  statusBar,
+  closeHref,
+  page,
+}: PageWindowProps) => {
   const [isMinimized, setIsMinimized] = useState(false);
   const [isMaximized, setIsMaximized] = useState(false);
 
@@ -77,6 +86,15 @@ export const PageWindow = ({ title, toolbar, children, closeHref, page }: PageWi
         <div hidden={isMinimized} className="flex flex-1 flex-col bg-chalky md:flex-row">
           {children}
         </div>
+
+        {statusBar !== undefined && (
+          <p
+            hidden={isMinimized}
+            className="border-t-2 border-bunker px-2 py-0.5 text-xs font-semibold"
+          >
+            {statusBar}
+          </p>
+        )}
       </div>
     </main>
   );

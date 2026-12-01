@@ -4,7 +4,7 @@ import { ExplorerWindow } from '~/components/layout/explorer-window';
 import { baseOpenGraph } from '~/config/metadata';
 import { siteConfig } from '~/config/site';
 import { experiences } from '~/content/experience';
-import { Timeline } from '../_components/timeline';
+import { TimelineList } from './_components/timeline-list';
 
 export const metadata: Metadata = {
   title: 'Timeline',
@@ -13,10 +13,17 @@ export const metadata: Metadata = {
   openGraph: { ...baseOpenGraph, title: `Timeline | ${siteConfig.name}`, url: '/timeline' },
 };
 
-/** The home page's timeline, on a page of its own inside the explorer window. */
+/** The same timeline as on the home page, laid out as the details view of an explorer window. */
 const TimelinePage = () => (
-  <ExplorerWindow title="Timeline" page="Timeline" currentHref="/timeline">
-    <Timeline items={experiences} page="Timeline" className="w-full min-w-0 p-3 md:p-4" />
+  <ExplorerWindow
+    title="Timeline"
+    page="Timeline"
+    currentHref="/timeline"
+    status={`${experiences.length} items`}
+  >
+    <div className="w-full min-w-0 p-1 font-medium md:p-2">
+      <TimelineList items={experiences} />
+    </div>
   </ExplorerWindow>
 );
 

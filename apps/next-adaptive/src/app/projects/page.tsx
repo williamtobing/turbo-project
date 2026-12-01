@@ -3,7 +3,8 @@ import { type Metadata } from 'next';
 import { ExplorerWindow } from '~/components/layout/explorer-window';
 import { baseOpenGraph } from '~/config/metadata';
 import { siteConfig } from '~/config/site';
-import { Projects } from '../_components/projects';
+import { projects } from '~/content/projects';
+import { ProjectFolders } from './_components/project-folders';
 
 export const metadata: Metadata = {
   title: 'Recent projects',
@@ -16,10 +17,17 @@ export const metadata: Metadata = {
   },
 };
 
-/** The home page's project cards, on a page of their own inside the explorer window. */
+/** The same projects as on the home page, laid out as the folders of an explorer window. */
 const ProjectsPage = () => (
-  <ExplorerWindow title="Recent projects" page="Projects" currentHref="/projects">
-    <Projects page="Projects" className="w-full min-w-0 p-3 md:p-4" />
+  <ExplorerWindow
+    title="Recent projects"
+    page="Projects"
+    currentHref="/projects"
+    status={`${projects.length} folders`}
+  >
+    <div className="w-full min-w-0 p-3 text-sm font-medium md:p-4 md:text-base">
+      <ProjectFolders projects={projects} page="Projects" />
+    </div>
   </ExplorerWindow>
 );
 
