@@ -14,25 +14,26 @@ pictures, then go to the section you need.
 
 ## Summary
 
-|                                    | Before                                                                     | After                                                                                                                                     |
-| ---------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| What the server sends for `/`      | A spinner. 28,032 bytes; with JavaScript off: 0 headings, 0 links, 0 words | The whole page. 240 kB (49 kB gzip); with JavaScript off: 19 headings, 20 links, about 1,080 words                                        |
-| How pages are rendered             | On every request (`no-store`), then again in the browser                   | Once, at build time; every route is static and cacheable                                                                                  |
-| Layout for phone and desktop       | Two copies of every page, picked from the user agent in the browser        | One responsive tree per page, CSS breakpoints                                                                                             |
-| First-load JavaScript              | 179 kB for `/`, 154 kB for `/about` (Next 14's own figure)                 | 156 kB for `/`, 139 kB for `/about` (gzip sum of the scripts the HTML references; counted differently, so not a like-for-like comparison) |
-| Framework                          | Next.js 14.2.4 (an unsupported release line), React 18                     | Next.js 16.4.6, React 19                                                                                                                  |
-| Styling                            | Tailwind CSS 3, JavaScript config                                          | Tailwind CSS 4, theme in CSS                                                                                                              |
-| Language and lint                  | TypeScript 5.1; ESLint 8 with `.eslintrc`                                  | TypeScript 6.0; ESLint 9 flat config with type-checked rules, zero warnings allowed                                                       |
-| Workspace                          | pnpm 8, Turborepo 1, no Node pin, two lockfiles                            | pnpm 10, Turborepo 2, Node 26, one lockfile, one version catalog, shared config in `tooling/*`                                            |
-| Tests and CI                       | None                                                                       | 79 unit and component tests; a workflow that checks format, lint, types, tests and build                                                  |
-| Commit hooks                       | Present but not executable, so they never ran                              | Run ESLint and Prettier on staged files and check the commit message                                                                      |
-| Content                            | Frozen in August 2023 ("Juragan Material, Feb 2023 - Present")             | December 2026, from LinkedIn and recent work; kept as data validated at build time                                                        |
-| Navigation                         | Double-click handlers on `div`s and `window.open`                          | Links and buttons; keyboard and screen-reader support                                                                                     |
-| Window title-bar buttons           | Decoration                                                                 | Work: minimise, pop out into a draggable window, close and reopen                                                                         |
-| Search and sharing                 | One static metadata object; 120x120 share image                            | Per-page titles and canonical URLs, 1200x630 share image, sitemap, robots, structured data, 404 page                                      |
-| Console in development             | "6 Issues" (117 errors from the 3D scene)                                  | None                                                                                                                                      |
-| On the phone's screen              | A 3D scene, with about 2 MB of JavaScript fetched from another host        | "Hello" in 18 spoken and 4 programming languages, in rotation, with a pause button                                                        |
-| Requests to other hosts on a visit | Cloudinary (logo images) and Spline (the 3D scene)                         | None                                                                                                                                      |
+|                                    | Before                                                                     | After                                                                                                                                                                  |
+| ---------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What the server sends for `/`      | A spinner. 28,032 bytes; with JavaScript off: 0 headings, 0 links, 0 words | The whole page. 241 kB (49 kB gzip); with JavaScript off: 19 headings, 22 links, about 1,080 words                                                                     |
+| How pages are rendered             | On every request (`no-store`), then again in the browser                   | Once, at build time; every route is static and cacheable                                                                                                               |
+| Layout for phone and desktop       | Two copies of every page, picked from the user agent in the browser        | One responsive tree per page, CSS breakpoints                                                                                                                          |
+| First-load JavaScript              | 179 kB for `/`, 154 kB for `/about` (Next 14's own figure)                 | 156 kB for `/`, 139 kB for `/about`, `/projects` and `/timeline` (gzip sum of the scripts the HTML references; counted differently, so not a like-for-like comparison) |
+| Pages                              | `/`, `/about`, and a debug route                                           | `/`, `/about`, `/projects`, `/timeline`, and a 404 page                                                                                                                |
+| Framework                          | Next.js 14.2.4 (an unsupported release line), React 18                     | Next.js 16.4.6, React 19                                                                                                                                               |
+| Styling                            | Tailwind CSS 3, JavaScript config                                          | Tailwind CSS 4, theme in CSS                                                                                                                                           |
+| Language and lint                  | TypeScript 5.1; ESLint 8 with `.eslintrc`                                  | TypeScript 6.0; ESLint 9 flat config with type-checked rules, zero warnings allowed                                                                                    |
+| Workspace                          | pnpm 8, Turborepo 1, no Node pin, two lockfiles                            | pnpm 10, Turborepo 2, Node 26, one lockfile, one version catalog, shared config in `tooling/*`                                                                         |
+| Tests and CI                       | None                                                                       | 98 unit and component tests; a workflow that checks format, lint, types, tests and build                                                                               |
+| Commit hooks                       | Present but not executable, so they never ran                              | Run ESLint and Prettier on staged files and check the commit message                                                                                                   |
+| Content                            | Frozen in August 2023 ("Juragan Material, Feb 2023 - Present")             | December 2026, from LinkedIn and recent work; kept as data validated at build time                                                                                     |
+| Navigation                         | Double-click handlers on `div`s and `window.open`                          | Links and buttons; keyboard and screen-reader support                                                                                                                  |
+| Window title-bar buttons           | Decoration                                                                 | Work: minimise, pop out into a draggable window, close and reopen                                                                                                      |
+| Search and sharing                 | One static metadata object; 120x120 share image                            | Per-page titles and canonical URLs, 1200x630 share image, sitemap, robots, structured data, 404 page                                                                   |
+| Console in development             | "6 Issues" (117 errors from the 3D scene)                                  | None                                                                                                                                                                   |
+| On the phone's screen              | A 3D scene, with about 2 MB of JavaScript fetched from another host        | "Hello" in 18 spoken and 4 programming languages, in rotation, with a pause button                                                                                     |
+| Requests to other hosts on a visit | Cloudinary (logo images) and Spline (the 3D scene)                         | None                                                                                                                                                                   |
 
 The whole diff, without the lockfile and this folder: 179 files changed, 4485 insertions(+), 6538 deletions(-).
 
@@ -53,6 +54,10 @@ Oldest first. Later documentation commits come after these.
 | `52570ba` | docs: add the before/after record of the rewrite                            |
 | `397fa3b` | docs: bring the test counts in the change record up to date                 |
 | `f2e42b1` | feat: greet visitors on the phone with a rotating hello                     |
+| `db7ce1f` | docs: record the phone's hello screen and the rule to keep docs current     |
+| `503354d` | feat: give recent projects and the timeline their own pages in the window   |
+| `a7d5030` | feat: show projects and the timeline as folder contents, not windows        |
+| `364c42b` | fix: small defects found in review of the window pages                      |
 
 ### Pictures
 
@@ -64,6 +69,13 @@ Oldest first. Later documentation commits come after these.
 | About, phone             | ![](images/site-rewrite/before-about-mobile.jpg)       | ![](images/site-rewrite/after-about-mobile.jpg)       |
 | Home with JavaScript off | ![](images/site-rewrite/before-without-javascript.jpg) | ![](images/site-rewrite/after-without-javascript.jpg) |
 | Share image              | ![](images/site-rewrite/before-share-image.png)        | ![](images/site-rewrite/after-share-image.png)        |
+
+The two pages added to the window, on a desktop and on a phone:
+
+| Recent projects                                     | Timeline                                            |
+| --------------------------------------------------- | --------------------------------------------------- |
+| ![](images/site-rewrite/after-projects-desktop.jpg) | ![](images/site-rewrite/after-timeline-desktop.jpg) |
+| ![](images/site-rewrite/after-projects-mobile.jpg)  | ![](images/site-rewrite/after-timeline-mobile.jpg)  |
 
 The phone's screen, on a spoken greeting and on a code greeting:
 
@@ -3365,6 +3377,104 @@ What no section could establish, because the branch has not been pushed or deplo
 
 Each later change gets an entry here: what changed, the before and after, and which earlier
 statements it replaces. Newest first.
+
+### 2 December 2026: recent projects and the timeline as pages in the window
+
+Three commits. The owner asked for two more entries in the window's side list, beside Home and About,
+each showing in the right-hand pane the same content as the home page shows in that section.
+
+- `503354d`, "feat: give recent projects and the timeline their own pages in the window": the two
+  routes and the shared window layout. This first version put the home page's window cards in the
+  pane.
+- `a7d5030`, "feat: show projects and the timeline as folder contents, not windows": the owner
+  rejected windows inside a window: the content is the same, he said, but that does not mean the
+  home page's window style comes with it, and a window nested inside a window is weird. The pane
+  now shows the content the way a folder would.
+- `364c42b`, "fix: small defects found in review of the window pages": what a review of the two
+  commits found (the last four rows of the table).
+
+The table describes the result after all three commits.
+
+![Recent projects as folders in the window](images/site-rewrite/after-projects-desktop.jpg)
+![The timeline as a details list in the window](images/site-rewrite/after-timeline-desktop.jpg)
+
+| Item                                         | Before (as sections 1 to 9 describe)                                              | After                                                                                                                                                                                                                                           |
+| -------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Entries in the window's list                 | Home, About                                                                       | Home, About, Recent projects, Timeline                                                                                                                                                                                                          |
+| What an entry is                             | A link to a page                                                                  | The same: each entry is a page with its own address, in the server-rendered HTML, working without JavaScript                                                                                                                                    |
+| Routes                                       | `/`, `/about`                                                                     | `/`, `/about`, `/projects`, `/timeline`; all static                                                                                                                                                                                             |
+| `/projects`                                  | Did not exist                                                                     | The four projects as folders. A folder row shows an arrow, a folder icon, the name, and the kind and period on the right. Opened, it shows what the product is, what I did on it as one line per point with a file icon, and the stack as chips |
+| How a folder opens                           | n/a                                                                               | It is a native `<details>` element: a click or the keyboard opens and closes it without JavaScript; the arrow turns and the icon changes to an open folder. All four start open, so the page reads like the home section                        |
+| `/timeline`                                  | Did not exist                                                                     | The nine entries as an explorer's details view: a table with the columns Name, Period and Status. Jobs have a briefcase icon; the entry without an organisation (the years of study) a graduation cap                                           |
+| Timeline status                              | n/a                                                                               | "In progress..." in bold for the entry with no end month, "Finished" for the others. The column is left out below the `sm` breakpoint (640px), where the period already says it                                                                 |
+| What is not there                            | n/a                                                                               | No cards, no title-bar buttons and no pop-ups inside the pane. A test asserts for the folder list that it has no minimise button and no `<dialog>`                                                                                              |
+| Status bar                                   | The window had none                                                               | A bar along the bottom of the window: "4 folders", "9 items". The About window has none                                                                                                                                                         |
+| Where the content comes from                 | n/a                                                                               | The same content files as the home page (`src/content/projects.ts`, `src/content/experience.ts`), so the two cannot disagree; only the presentation differs                                                                                     |
+| The home page                                | Projects and Timeline as window cards                                             | Unchanged                                                                                                                                                                                                                                       |
+| The window layout                            | Written out inside `src/app/about/page.tsx`                                       | One shared Server Component, `src/components/layout/explorer-window.tsx`, used by all three window pages                                                                                                                                        |
+| Where the list of pages lives                | Two links written out in the About page                                           | `navItems` in `src/content/navigation.ts`, each with an icon; the phone menu and the sitemap read the same list                                                                                                                                 |
+| The list on screens below `md` (768px)       | Hidden                                                                            | Shown across the top of the window, wrapping onto a second row                                                                                                                                                                                  |
+| The list from `md` up                        | A column on the left, at least 128px wide                                         | The same column, at least 176px wide to fit "Recent projects"                                                                                                                                                                                   |
+| Phone menu (home page)                       | Home, About, LinkedIn, GitHub                                                     | Home, About, Recent projects, Timeline, LinkedIn, GitHub                                                                                                                                                                                        |
+| Sitemap                                      | 2 URLs                                                                            | 4 URLs                                                                                                                                                                                                                                          |
+| Page title, description, canonical           | n/a                                                                               | Each new page has its own: "Recent projects" and "Timeline", with `/projects` and `/timeline` as canonical URLs                                                                                                                                 |
+| Headings on the new pages                    | n/a                                                                               | The window title is the `h1`. On `/projects` each folder name is an `h2`. `/timeline` has no further headings: it is one table with a caption                                                                                                   |
+| Client-side JavaScript for the pane          | n/a                                                                               | None: both panes are Server Components                                                                                                                                                                                                          |
+| `data-testid`s                               | n/a                                                                               | Folder rows: `btnFolder<Id>_Projects`. The test that checks every page now also covers `summary` elements                                                                                                                                       |
+| Icons                                        | 23                                                                                | 28: `briefcase-line`, `history-line`, `folder-open-line`, `file-text-line`, `graduation-cap-line`                                                                                                                                               |
+| Tests                                        | 79 in 12 files                                                                    | 98 in 15 files                                                                                                                                                                                                                                  |
+| Sizes                                        | n/a                                                                               | `/projects`: 77 kB of HTML (11 kB gzip); `/timeline`: 55 kB (8 kB gzip); 139 kB of first-load JavaScript (gzip) each, the same as `/about`                                                                                                      |
+| The timeline's period on very narrow screens | n/a                                                                               | Below 400px the period may break after the dash, so it stays inside the window down to 320px; a date itself never breaks. The pane scrolls sideways as a last resort for very large text                                                        |
+| A project's period for screen readers        | n/a                                                                               | Read out. Only the kind is hidden on the row, because it is already read with the folder's name                                                                                                                                                 |
+| The list of pages for assistive technology   | `aria-label="Folders"` on the About page                                          | `aria-label="Pages"` on all three window pages                                                                                                                                                                                                  |
+| A maximised window's border                  | Kept its border, because the class removing it lost to the box's own border class | No border                                                                                                                                                                                                                                       |
+
+#### New files
+
+| File                                                     | What it is                                                                           |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `src/components/layout/explorer-window.tsx`              | The window with its toolbar, the list of pages, the pane and the optional status bar |
+| `src/app/projects/page.tsx`, `src/app/timeline/page.tsx` | The two routes: metadata and the pane's content                                      |
+| `src/app/projects/_components/project-folders.tsx`       | The folder tree                                                                      |
+| `src/app/timeline/_components/timeline-list.tsx`         | The details list                                                                     |
+
+`src/components/ui/page-window.tsx` gained a `statusBar` prop, and its body stacks below `md` so the
+list of pages can lie above the pane.
+
+#### Tests
+
+- `src/components/layout/explorer-window.test.tsx` (8 tests): the title as heading and in the
+  address bar; every page listed as a link, in order; the current page marked, once, for each of
+  the four; the status bar only when a status is given; the test ids of the links.
+- `src/app/projects/_components/project-folders.test.tsx` (5 tests): one open folder per project
+  with its contents; two folders with the same product name told apart by their kind; the kind and
+  period on the row; the period readable by a screen reader; nothing that looks like a window
+  inside the window.
+- `src/components/ui/page-window.test.tsx` gained a test for the status bar: shown when given,
+  folded away with the window (5 tests in all).
+- `src/app/timeline/_components/timeline-list.test.tsx` (3 tests): a table with a row per entry and
+  a header per column; periods with machine-readable months and "Present"; the status text.
+- `src/app/test-ids.test.tsx` renders the two new pages as well (5 tests in all).
+
+#### Earlier statements this replaces
+
+- Sections 1 and 5: the list of routes and of sitemap URLs.
+- Section 3: "the About page" as the only page drawn as a window; the side list having two
+  entries, being named "Folders" and being hidden below `md`; the phone menu's links; the note
+  that a maximised About window keeps its border.
+- Section 4: `navigation.ts` listing two pages.
+- Section 5: `aria-label="Folders"` on the About page's list. It is `aria-label="Pages"` now, on
+  all three window pages.
+- Section 6: the row counts of the test table; `src/app/about/page.tsx` as the home of the window
+  markup; the number of icons.
+
+#### Still open
+
+- The home page still shows both sections as well, as window cards. Whether they should stay
+  there, be shortened, or link to the new pages is the owner's call.
+- The folders start open. Starting them closed would look more like a folder but hide the content
+  until clicked.
+- Checked in Chromium only.
 
 ### 2 December 2026: the phone says hello
 

@@ -31,8 +31,9 @@ All six checks must pass before a commit. Do not disable a lint rule to get arou
 
 1. Server Components by default. A Client Component must not import `~/content/*` (it pulls Zod
    into the browser) or `cn` from `~/lib/utils` (use `cx` from `class-variance-authority`).
-2. Every link, button and input gets `data-testid="<prefix><Name>_<Page>"`: `btn`, `lnk`, `chk`,
-   and `dlg` for dialogs. A test checks every page.
+2. Every link, button, input and folder toggle (`<summary>`) gets
+   `data-testid="<prefix><Name>_<Page>"`: `btn` (also for a `<summary>`), `lnk`, `chk`, and `dlg` for
+   dialogs. A test checks every page.
 3. What the site says about the owner lives in `apps/next-adaptive/src/content`, validated by Zod.
 4. Do not rename `apps/next-adaptive`: the Vercel project builds from that folder.
 5. Versions live once, in the `catalog:` of `pnpm-workspace.yaml`.

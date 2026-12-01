@@ -62,11 +62,14 @@ Edit the files in `apps/next-adaptive/src/content`. Each one parses its data wit
 it is imported, so a mistyped month, a missing field or a timeline out of order fails `pnpm build`
 instead of reaching the site.
 
-- `experience.ts`: the timeline, newest first. Months are written `YYYY-MM`; `end: null` means
-  "Present" and belongs to the first entry only.
-- `projects.ts`, `tech-stack.ts`, `tools.ts`, `brands.ts`: the home page sections.
+- `experience.ts`: the timeline, newest first, on the home page and on `/timeline`. Months are
+  written `YYYY-MM`; `end: null` means "Present" and belongs to the first entry only.
+- `projects.ts`: the recent projects, on the home page and on `/projects`.
+- `tech-stack.ts`, `tools.ts`, `brands.ts`: the other home page sections.
 - `profile.ts`: the greeting, the roles, the About text and the footer note.
-- `navigation.ts`: the pages of the site and the links to my profiles.
+- `navigation.ts`: the pages of the site and the links to my profiles. The phone menu, the page
+  list inside the window pages and the sitemap all read the list of pages, so a new page shows up
+  in all three by being added there (it still needs its `src/app/<route>/page.tsx`).
 - `site-history.ts`: the earlier versions of this site and the paragraph about them.
 - `greetings.ts`: the hellos on the phone's screen, in spoken languages and in code.
 
@@ -82,7 +85,7 @@ Short interface labels (section headings, "Hi there,", button names) stay in the
   (menu drawer, carousel, window cards, the phone's greeting). Those join classes with `cx`; `cn`, which also resolves
   conflicting classes, stays on the server because its tables are heavy.
 - Interactive elements get a `data-testid`: `<prefix><Name>_<Page>`, such as `btnMenu_Home`
-  (`btn` button, `lnk` link, `chk` checkbox). A test checks every page for it.
+  (`btn` button or folder toggle, `lnk` link, `chk` checkbox). A test checks every page for it.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org); a hook checks them.
 
 ## Keeping the documents current

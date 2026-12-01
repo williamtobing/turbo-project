@@ -44,6 +44,12 @@ asks.** When he does, follow section 6.
    JavaScript, CSS and HTML, the languages he works in. On a commit of its own.
 6. **Keep every document up to date with each new change.** This is a standing rule, not a
    one-off: see section 8.
+7. **More entries in the window's side list.** Next to Home and About, add Recent projects and
+   Timeline; show their content in the right-hand pane the way About does, with the same content
+   as on the home page.
+8. **Not as windows inside a window.** The first version reused the home page's window cards in the
+   pane. He rejected that: the content should be the same, but shown in a way that makes sense
+   inside a folder window.
 
 He prefers recommendations backed by official documentation and evidence over opinion.
 
@@ -74,7 +80,7 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 - Accessibility, metadata and performance work: real links and buttons, keyboard and focus
   handling, pause control on the marquee, reduced-motion support, per-page canonical URLs, a
   generated share image, sitemap, robots, structured data, a 404 page.
-- Tests with Vitest (79 at the time of writing), a CI workflow, a README.
+- Tests with Vitest (98 at the time of writing), a CI workflow, a README.
 - An independent review of the rewrite produced 67 verified findings, none blocking. All were
   fixed except the ones that are the owner's decision (section 5) and a few optional refactors.
 
@@ -97,6 +103,23 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 - It replaces the 3D scene. Gone with it: the two Spline packages (about 2 MB of JavaScript from a
   CDN), the error boundary around the scene, and the console filter. The site now loads nothing
   from other hosts.
+
+**Pages inside the window (three commits)**
+
+- `/projects` and `/timeline` are pages of their own, drawn in the same explorer window as About.
+  The window's list of pages has four entries and is also shown on small screens, across the top.
+- First commit (`feat: give recent projects and the timeline their own pages in the window`): the
+  routes, the shared layout `src/components/layout/explorer-window.tsx`, and the list of pages in
+  `navItems` (`src/content/navigation.ts`), which also feeds the phone menu and the sitemap.
+- Second commit (`feat: show projects and the timeline as folder contents, not windows`), after
+  his feedback: projects are folders that open (`src/app/projects/_components/project-folders.tsx`),
+  the timeline is a details list, a table (`src/app/timeline/_components/timeline-list.tsx`), and
+  the window has a status bar. Same content files as the home page; different presentation.
+- Third commit (`fix: small defects found in review of the window pages`): the timeline's period
+  no longer runs off very narrow screens, a project's period is readable by screen readers, and
+  a maximised window really has no border.
+- Lesson worth keeping: "the same content" means the same information, not the same components.
+  Inside a window, show things the way a folder would: lists, folders, files, a status bar.
 
 **Documents**
 
@@ -140,6 +163,10 @@ Ask him before changing or publishing any of these.
 5. **"College, Aug 2017 – Aug 2020"** was carried over from the old site; LinkedIn did not confirm it.
 6. **The list of greetings** in `src/content/greetings.ts` was chosen by the agent. It includes
    "Horas" (Batak) as a guess at a personal touch; remove or reorder anything that does not fit.
+7. **Projects and the timeline now appear twice.** The home page still shows both sections as
+   window cards, and `/projects` and `/timeline` show the same content as folders and a table.
+   Whether the home sections stay, get shorter, or link to the new pages is his call. So is
+   whether the folders on `/projects` start open (as now) or closed.
 
 ## 6. How to ship it (only when he asks)
 
@@ -171,7 +198,8 @@ Roughly by value. None of these was asked for unless marked.
 
 **Content and pages**
 
-- Pages the earlier site had or planned: Projects (a page per project), Blog, Contact.
+- More pages: a page per project (the list page `/projects` exists now), Blog, Contact. A new page
+  needs a route under `src/app` and an entry in `navItems`.
 - A static fallback picture on the phone for visitors with reduced motion or a failed scene.
 - Bold and italic in the share image: add Plus Jakarta Sans font files and pass them to
   `ImageResponse` in `src/app/opengraph-image.tsx`.
@@ -180,7 +208,7 @@ Roughly by value. None of these was asked for unless marked.
 **Quality**
 
 - Browser tests with Playwright (his template uses it): the menu, the carousel, the windows, the
-  404 page. Visual regression screenshots at 390, 768, 1024 and 1440 px.
+  page list and folders of the window pages, the 404 page. Visual regression screenshots at 390, 768, 1024 and 1440 px.
 - Test in Safari and Firefox and with a screen reader. Nothing but Chromium was used so far.
 - Dependabot or Renovate, so versions do not freeze again as they did from 2023 to 2026.
 - Security headers (a Content-Security-Policy is simple now: the site loads nothing from other hosts).
@@ -205,8 +233,9 @@ Roughly by value. None of these was asked for unless marked.
 
 - Arrow functions, no classes, no `any`, no non-null `!`, inline type imports, named exports.
 - Server Components by default. A Client Component must not import `~/content/*` or `cn`.
-- Every link, button and input needs `data-testid="<prefix><Name>_<Page>"` (`btn`, `lnk`, `chk`;
-  `dlg` for dialogs). `src/app/test-ids.test.tsx` fails if one is missing or duplicated.
+- Every link, button, input and folder toggle (`<summary>`) needs
+  `data-testid="<prefix><Name>_<Page>"` (`btn`, `lnk`, `chk`; `dlg` for dialogs; a `<summary>` takes
+  `btn`). `src/app/test-ids.test.tsx` fails if one is missing or duplicated.
 - Content goes in `src/content`. The Zod schemas fail the build on a bad month, a missing field or
   a timeline out of order.
 - A new icon: add its Remix Icon name to `scripts/generate-icons.ts`, then run
