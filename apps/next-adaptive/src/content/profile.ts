@@ -45,7 +45,7 @@ export const profile = profileSchema.parse({
     'Jakarta',
   ],
   bio: [
-    "Hi, I'm William, a frontend engineer based in Jakarta, Indonesia. I build web and mobile products with React, Next.js, TypeScript and React Native, and I have been building for the web professionally since 2021.",
+    "Hi, I'm William, a frontend engineer based in Jakarta, Indonesia, with 6+ years of professional experience. I build web and mobile products with React, Next.js, TypeScript and React Native.",
     'Since September 2023 I have been at AMODA, where I work on AMODA for Builders, a construction project management platform for the web and mobile, and on Nomadden, a hospitality booking platform. Before that I was a frontend engineer at Juragan Material and Pintap, and a full-stack web developer at XL Axiata.',
     'These days a lot of my time goes to the things around the features: design systems, tests, lint rules that keep a codebase honest, CI, and figuring out how to work well with AI coding agents.',
   ],
