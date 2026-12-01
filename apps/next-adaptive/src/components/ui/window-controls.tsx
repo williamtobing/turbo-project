@@ -84,7 +84,8 @@ export const WindowControls = ({
 
         if (!control) {
           return (
-            <span key={key} aria-hidden className={cx(boxClassName, sizeClassName)}>
+            // Faded, so a box that does nothing does not look like one that works
+            <span key={key} aria-hidden className={cx(boxClassName, sizeClassName, 'opacity-40')}>
               {icon}
             </span>
           );

@@ -34,9 +34,7 @@ export const PageWindow = ({ title, toolbar, children, closeHref, page }: PageWi
         className={cx(
           neuBoxVariants({ size: 'xl' }),
           'flex w-full flex-col',
-          isMaximized
-            ? 'rounded-none border-0 shadow-none'
-            : 'mx-auto max-w-7xl border-2 motion-safe:transition-[max-width] motion-safe:duration-300',
+          isMaximized ? 'rounded-none border-0 shadow-none' : 'mx-auto max-w-7xl border-2',
           !isMinimized && 'flex-1'
         )}
       >

@@ -23,12 +23,24 @@ type WindowCardProps = {
 
 type Status = 'open' | 'minimized' | 'closed';
 type Offset = { x: number; y: number };
-type Drag = { pointerX: number; pointerY: number; offset: Offset; rect: DOMRect };
+type Drag = {
+  pointerId: number;
+  pointerX: number;
+  pointerY: number;
+  offset: Offset;
+  rect: DOMRect;
+};
 
 const CENTERED: Offset = { x: 0, y: 0 };
 
 /** How much of a dragged window has to stay on screen, so it can always be grabbed again */
 const KEEP_VISIBLE = 64;
+
+/**
+ * The same on the left edge, where what stays on screen is the right end of the title bar: its
+ * buttons (about 92px) plus enough bare bar beside them to take hold of
+ */
+const KEEP_VISIBLE_LEFT = 160;
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
@@ -77,6 +89,15 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
     else if (previous === 'closed') closeButtonRef.current?.focus();
   }, [status]);
 
+  // A dragged window is placed for the screen size it was dragged on: centre it when that changes
+  useEffect(() => {
+    if (!isPoppedOut) return undefined;
+
+    const recentre = () => setOffset(CENTERED);
+    window.addEventListener('resize', recentre);
+    return () => window.removeEventListener('resize', recentre);
+  }, [isPoppedOut]);
+
   const popOut = () => {
     // Render the pop-up's content first, so the dialog opens with its first button focused
     flushSync(() => setIsPoppedOut(true));
@@ -93,7 +114,11 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
     const windowElement = event.currentTarget.parentElement;
     if (!windowElement) return;
 
+    // One pointer drags at a time: a second finger on the bar must not take the window over
+    if (dragRef.current) return;
+
     dragRef.current = {
+      pointerId: event.pointerId,
       pointerX: event.clientX,
       pointerY: event.clientY,
       offset,
@@ -104,11 +129,11 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
 
   const drag = (event: PointerEvent<HTMLDivElement>) => {
     const start = dragRef.current;
-    if (!start) return;
+    if (start?.pointerId !== event.pointerId) return;
 
     const deltaX = clamp(
       event.clientX - start.pointerX,
-      KEEP_VISIBLE - start.rect.right,
+      KEEP_VISIBLE_LEFT - start.rect.right,
       window.innerWidth - KEEP_VISIBLE - start.rect.left
     );
     const deltaY = clamp(
@@ -120,7 +145,7 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
   };
 
   const endDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current) return;
+    if (dragRef.current?.pointerId !== event.pointerId) return;
 
     dragRef.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
@@ -134,10 +159,12 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
       aria-label={name}
       // Fires for the buttons, the backdrop and Escape alike
       onClose={() => {
+        // A pop-up closed in the middle of a drag never sees the pointer lift
+        dragRef.current = null;
         setIsPoppedOut(false);
         setOffset(CENTERED);
       }}
-      className="m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center bg-transparent p-4 backdrop:bg-bunker/60 open:flex"
+      className="m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center overflow-clip bg-transparent p-4 text-bunker backdrop:bg-bunker/60 open:flex"
       data-testid={`dlg${id}`}
     >
       {isPoppedOut && (
@@ -146,11 +173,12 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
             style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
             className={cx(
               neuBoxVariants({ size: 'xl' }),
-              'relative z-10 flex max-h-full w-full max-w-2xl flex-col motion-safe:animate-window-pop'
+              // The window itself scrolls, with its title bar stuck to the top, so the keyboard can scroll it
+              'relative z-10 flex max-h-full w-full max-w-2xl flex-col overflow-y-auto motion-safe:animate-window-pop'
             )}
           >
             <div
-              className="flex cursor-grab touch-none items-center justify-between gap-2 p-1 pl-2 select-none active:cursor-grabbing"
+              className="sticky top-0 z-10 flex cursor-grab touch-none items-center justify-between gap-2 bg-portage p-1 pl-2 select-none active:cursor-grabbing"
               onPointerDown={startDrag}
               onPointerMove={drag}
               onPointerUp={endDrag}
@@ -165,20 +193,20 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
                 size="md"
                 maximize={{
                   restore: true,
-                  label: `Put ${name} back in the page`,
+                  label: 'Put back in the page',
                   testId: `btnRestore${id}`,
                   onClick: () => dialogRef.current?.close(),
                   ref: restoreButtonRef,
                 }}
                 close={{
-                  label: `Close the ${name} window`,
+                  label: 'Close pop-up',
                   testId: `btnPopUpClose${id}`,
                   onClick: () => dialogRef.current?.close(),
                 }}
               />
             </div>
 
-            <div className="overflow-y-auto bg-chalky p-5">{children}</div>
+            <div className="shrink-0 bg-chalky p-5">{children}</div>
           </div>
 
           {/* After the window in the markup, so the window's own buttons come first; under it on screen */}
@@ -187,7 +215,10 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
             tabIndex={-1}
             aria-hidden
             className="absolute inset-0 cursor-default"
-            onClick={() => dialogRef.current?.close()}
+            // The second click of a double-click on the maximise button lands here: ignore it
+            onClick={(event) => {
+              if (event.detail <= 1) dialogRef.current?.close();
+            }}
             data-testid={`btnPopUpBackdrop${id}`}
           />
         </>
@@ -248,7 +279,7 @@ export const WindowCard = ({ name, caption, testId, children, className }: Windo
               onClick: () => setStatus(isMinimized ? 'open' : 'minimized'),
             }}
             maximize={{
-              label: `Open ${name} in a larger window`,
+              label: `Open ${name} in a pop-up window`,
               testId: `btnMaximize${id}`,
               onClick: popOut,
             }}

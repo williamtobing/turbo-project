@@ -141,8 +141,36 @@ describe('WindowCard', () => {
     fireEvent.pointerDown(titleBar, { button: 0, clientX: 300, clientY: 110, pointerId: 1 });
     fireEvent.pointerMove(titleBar, { clientX: -5000, clientY: -5000, pointerId: 1 });
 
-    // The window is 400 wide at x 200: 64px of it stay visible on the left, and its bar stays below the top
-    expect(popUp).toHaveStyle({ transform: 'translate(-536px, -100px)' });
+    // The window is 400 wide at x 200: 160px of it stay visible on the left, and its bar stays below the top
+    expect(popUp).toHaveStyle({ transform: 'translate(-440px, -100px)' });
+  });
+
+  it('ignores a second pointer while one is dragging', async () => {
+    const { user } = setup();
+    await user.click(screen.getByTestId('btnMaximizeNotes_Test'));
+    const titleBar = within(screen.getByTestId('dlgNotes_Test'))
+      .getByText('Field notes')
+      .closest('div');
+    const popUp = titleBar?.parentElement;
+    if (!titleBar || !popUp) throw new Error('The pop-up has no title bar');
+
+    fireEvent.pointerDown(titleBar, { button: 0, clientX: 300, clientY: 110, pointerId: 1 });
+    fireEvent.pointerDown(titleBar, { button: 0, clientX: 500, clientY: 110, pointerId: 2 });
+    fireEvent.pointerMove(titleBar, { clientX: 520, clientY: 150, pointerId: 2 });
+    expect(popUp).toHaveStyle({ transform: 'translate(0px, 0px)' });
+
+    fireEvent.pointerMove(titleBar, { clientX: 310, clientY: 120, pointerId: 1 });
+    expect(popUp).toHaveStyle({ transform: 'translate(10px, 10px)' });
+  });
+
+  it('ignores the second click of a double-click that lands on the backdrop', async () => {
+    const { user } = setup();
+    await user.click(screen.getByTestId('btnMaximizeNotes_Test'));
+    const dialog = screen.getByTestId('dlgNotes_Test');
+
+    fireEvent.click(screen.getByTestId('btnPopUpBackdropNotes_Test'), { detail: 2 });
+
+    expect(dialog).toHaveAttribute('open');
   });
 
   it('does not start a drag from one of the title-bar buttons', async () => {
