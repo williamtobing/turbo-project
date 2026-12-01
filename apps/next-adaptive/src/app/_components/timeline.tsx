@@ -1,5 +1,4 @@
-import { neuBoxVariants } from '~/components/ui/neu-box-variants';
-import { WindowControls } from '~/components/ui/window-controls';
+import { WindowCard } from '~/components/ui/window-card';
 import { type Experience } from '~/content/experience';
 import { formatYearMonth } from '~/lib/date';
 import { cn } from '~/lib/utils';
@@ -20,34 +19,34 @@ export const Timeline = ({ items }: TimelineProps) => (
         const isCurrent = item.end === null;
 
         return (
-          <li key={`${item.title}-${item.start}`} className={neuBoxVariants({ size: 'xl' })}>
-            <WindowControls className="justify-end p-1" />
+          <li key={item.id}>
+            <WindowCard name={item.title} testId={{ name: `Timeline${item.id}`, page: 'Home' }}>
+              <div className="space-y-1">
+                <div>
+                  <h3 className="text-lg font-bold">{item.title}</h3>
+                  <p className="text-xs font-semibold">
+                    <time dateTime={item.start}>{formatYearMonth(item.start)}</time>
+                    {' - '}
+                    {item.end === null ? (
+                      'Present'
+                    ) : (
+                      <time dateTime={item.end}>{formatYearMonth(item.end)}</time>
+                    )}
+                  </p>
+                </div>
 
-            <div className="h-full space-y-1 bg-chalky p-3.5">
-              <div>
-                <h3 className="text-lg font-bold">{item.title}</h3>
-                <p className="text-xs font-semibold">
-                  <time dateTime={item.start}>{formatYearMonth(item.start)}</time>
-                  {' - '}
-                  {item.end === null ? (
-                    'Present'
-                  ) : (
-                    <time dateTime={item.end}>{formatYearMonth(item.end)}</time>
-                  )}
-                </p>
+                {/* A progress bar in the spirit of an installer: full when the chapter is closed */}
+                <div aria-hidden className="h-5 w-full border-2 border-bunker bg-pure-white">
+                  <div
+                    className={cn(
+                      'h-full bg-gray-chateau',
+                      isCurrent ? 'w-[95%] motion-safe:animate-pulse' : 'w-full'
+                    )}
+                  />
+                </div>
+                <p className="font-semibold">{isCurrent ? 'In progress...' : 'Finished'}</p>
               </div>
-
-              {/* A progress bar in the spirit of an installer: full when the chapter is closed */}
-              <div aria-hidden className="h-5 w-full border-2 border-bunker bg-pure-white">
-                <div
-                  className={cn(
-                    'h-full bg-gray-chateau',
-                    isCurrent ? 'w-[95%] motion-safe:animate-pulse' : 'w-full'
-                  )}
-                />
-              </div>
-              <p className="font-semibold">{isCurrent ? 'In progress...' : 'Finished'}</p>
-            </div>
+            </WindowCard>
           </li>
         );
       })}

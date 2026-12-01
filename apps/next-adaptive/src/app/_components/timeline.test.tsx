@@ -6,8 +6,15 @@ import { Timeline } from './timeline';
 
 /** Made-up entries: the test is about the component, so it must not break when the real timeline changes */
 const items: Experience[] = [
-  { title: 'Gardener at Example Park', organization: 'Example Park', start: '2023-09', end: null },
   {
+    id: 'Park',
+    title: 'Gardener at Example Park',
+    organization: 'Example Park',
+    start: '2023-09',
+    end: null,
+  },
+  {
+    id: 'Nursery',
     title: 'Apprentice at Example Nursery',
     organization: 'Example Nursery',
     start: '2021-03',
@@ -29,8 +36,10 @@ describe('Timeline', () => {
   it('marks an item without an end month as in progress and the others as finished', () => {
     render(<Timeline items={items} />);
 
-    const [current, finished] = screen.getAllByRole('listitem');
-    if (!current || !finished) throw new Error('Expected two cards');
+    const [current, finished] = screen.getAllByRole('list')[0]?.children ?? [];
+    if (!(current instanceof HTMLElement) || !(finished instanceof HTMLElement)) {
+      throw new Error('Expected two cards');
+    }
 
     expect(within(current).getByText('In progress...')).toBeInTheDocument();
     expect(current).toHaveTextContent('Sep 2023 - Present');

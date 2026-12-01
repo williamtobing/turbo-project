@@ -31,6 +31,15 @@
 
   --animate-spin-slow: spin 100s linear infinite;
   --animate-marquee: marquee 40s linear infinite;
+  --animate-window-pop: window-pop 150ms ease-out;
+
+  /* A pop-up window grows into place. The `scale` property, because dragging sets `transform` */
+  @keyframes window-pop {
+    from {
+      scale: 0.96;
+      opacity: 0;
+    }
+  }
 
   /* Each copy of the strip slides left by its own width plus the gap between the copies */
   @keyframes marquee {

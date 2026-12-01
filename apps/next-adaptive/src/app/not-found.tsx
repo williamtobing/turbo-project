@@ -16,7 +16,13 @@ const NotFound = () => (
     <div className={cn(neuBoxVariants({ size: 'xl' }), 'w-full max-w-md')}>
       <div className="flex items-center justify-between p-1 pl-2">
         <p className="text-xs font-bold tracking-wide uppercase">Error 404</p>
-        <WindowControls />
+        <WindowControls
+          close={{
+            label: 'Close this window and go back to home',
+            testId: 'lnkClose_NotFound',
+            href: '/',
+          }}
+        />
       </div>
 
       <div className="space-y-3 bg-chalky p-3.5">

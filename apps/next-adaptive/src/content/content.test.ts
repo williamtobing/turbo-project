@@ -26,8 +26,14 @@ describe('content', () => {
 });
 
 describe('timelineSchema', () => {
-  const current = { title: 'Now', organization: 'A', start: '2023-09', end: null };
-  const earlier = { title: 'Before', organization: 'B', start: '2021-03', end: '2023-08' };
+  const current = { id: 'Now', title: 'Now', organization: 'A', start: '2023-09', end: null };
+  const earlier = {
+    id: 'Before',
+    title: 'Before',
+    organization: 'B',
+    start: '2021-03',
+    end: '2023-08',
+  };
 
   it('accepts a timeline that is newest first with one current position on top', () => {
     expect(timelineSchema.safeParse([current, earlier]).success).toBe(true);
