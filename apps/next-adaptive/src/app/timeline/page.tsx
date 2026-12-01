@@ -21,7 +21,8 @@ const TimelinePage = () => (
     currentHref="/timeline"
     status={`${experiences.length} items`}
   >
-    <div className="w-full min-w-0 p-1 font-medium md:p-2">
+    {/* Scrolls sideways as a last resort, for visitors who enlarge their text a lot */}
+    <div className="w-full min-w-0 overflow-x-auto p-1 font-medium md:p-2">
       <TimelineList items={experiences} />
     </div>
   </ExplorerWindow>

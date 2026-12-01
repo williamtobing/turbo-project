@@ -43,7 +43,8 @@ export const PageWindow = ({
         className={cx(
           neuBoxVariants({ size: 'xl' }),
           'flex w-full flex-col',
-          isMaximized ? 'rounded-none border-0 shadow-none' : 'mx-auto max-w-7xl border-2',
+          // `!` because the box classes set a border of their own, later in the stylesheet
+          isMaximized ? 'rounded-none border-0! shadow-none' : 'mx-auto max-w-7xl',
           !isMinimized && 'flex-1'
         )}
       >

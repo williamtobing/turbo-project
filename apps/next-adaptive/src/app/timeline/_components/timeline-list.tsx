@@ -48,13 +48,18 @@ export const TimelineList = ({ items }: TimelineListProps) => (
                 {item.title}
               </span>
             </th>
-            <td className={cn(cellClassName, 'text-sm whitespace-nowrap')}>
-              <time dateTime={item.start}>{formatYearMonth(item.start)}</time>
+            {/* On the narrowest screens the period may break after the dash; a date itself never breaks */}
+            <td className={cn(cellClassName, 'text-sm min-[400px]:whitespace-nowrap')}>
+              <time dateTime={item.start} className="whitespace-nowrap">
+                {formatYearMonth(item.start)}
+              </time>
               {' - '}
               {item.end === null ? (
                 'Present'
               ) : (
-                <time dateTime={item.end}>{formatYearMonth(item.end)}</time>
+                <time dateTime={item.end} className="whitespace-nowrap">
+                  {formatYearMonth(item.end)}
+                </time>
               )}
             </td>
             <td className={cn(cellClassName, 'hidden text-sm sm:table-cell')}>

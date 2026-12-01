@@ -56,6 +56,22 @@ describe('PageWindow', () => {
     expect(maximize).toHaveAccessibleName('Let the Notes window fill the screen');
   });
 
+  it('shows a status bar when it is given one, and folds it away with the window', async () => {
+    const user = userEvent.setup();
+    render(
+      <PageWindow title="Notes" page="Test" closeHref="/" toolbar={null} statusBar="4 folders">
+        <p>Observed two herons.</p>
+      </PageWindow>
+    );
+    expect(screen.getByText('4 folders')).toBeVisible();
+
+    await user.click(screen.getByTestId('btnMinimize_Test'));
+    expect(screen.getByText('4 folders')).not.toBeVisible();
+
+    await user.click(screen.getByTestId('btnMinimize_Test'));
+    expect(screen.getByText('4 folders')).toBeVisible();
+  });
+
   it('closes by leading back to the page it came from', () => {
     setup();
 

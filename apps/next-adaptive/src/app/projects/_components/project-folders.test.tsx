@@ -65,6 +65,18 @@ describe('ProjectFolders', () => {
     );
   });
 
+  it('lets a screen reader hear the period, and the kind only once', () => {
+    setup();
+    const row = screen.getByTestId('btnFolderHeronry_Test');
+
+    expect(within(row).getByText('2026').closest('[aria-hidden]')).toBeNull();
+    expect(
+      within(row)
+        .getByText(/Web app ·/)
+        .closest('[aria-hidden]')
+    ).not.toBeNull();
+  });
+
   it('draws nothing that looks like a window inside the window', () => {
     const { container } = setup();
 

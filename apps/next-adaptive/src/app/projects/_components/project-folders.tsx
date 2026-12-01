@@ -41,11 +41,10 @@ export const ProjectFolders = ({ projects, page }: ProjectFoldersProps) => (
               {/* Two folders share a product name; the kind tells their headings apart */}
               <span className="sr-only">, {project.kind}</span>
             </h2>
-            <span
-              aria-hidden
-              className="ml-auto text-xs font-semibold tracking-wide text-bright-gray uppercase"
-            >
-              {project.kind} · {project.period}
+            {/* The kind is already read out with the name; the period is said only here */}
+            <span className="ml-auto text-xs font-semibold tracking-wide text-bright-gray uppercase">
+              <span aria-hidden>{project.kind} · </span>
+              {project.period}
             </span>
           </summary>
 
