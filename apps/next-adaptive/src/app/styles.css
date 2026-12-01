@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+/* The palette */
+@theme {
+  /* monochrome */
+  --color-pure-white: #ffffff;
+  --color-my-white: #eaeeff;
+  --color-gray-chateau: #98a0a8;
+  --color-bright-gray: #424756;
+  --color-dark-gunmetal: #182730;
+  --color-bunker: #101820;
+
+  /* purple */
+  --color-portage: #879be8;
+  --color-dull-lavender: #a387e8;
+  --color-daisy-bush: #41228e;
+
+  /* accent */
+  --color-chalky: #e8d487;
+
+  /* brands shown in the "Built for" strip */
+  --color-kupon-blue: #64b0f4;
+  --color-retail-blue: #2a3588;
+  --color-mitra-white: #fffafb;
+  --color-axiata-blue: #164396;
+
+  /* Hard offset shadows; add a colour with `shadow-<colour>` (default: bunker) */
+  --shadow-neu-4: 4px 4px 0 var(--color-bunker);
+  --shadow-neu-5: 5px 5px 0 var(--color-bunker);
+  --shadow-neu-6: 6px 6px 0 var(--color-bunker);
+
+  --animate-spin-slow: spin 100s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+
+  /* Each copy of the strip slides left by its own width plus the gap between the copies */
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-100% - var(--marquee-gap, 0px)));
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-chateau text-bunker;
+  }
+
+  ::selection {
+    @apply bg-daisy-bush text-pure-white;
+  }
+
+  /* One visible focus ring everywhere, in the brand colour */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-daisy-bush;
+  }
+
+  /* The brand purple disappears on the dark footer (1.3:1), so the ring turns light there */
+  footer :focus-visible {
+    outline-color: var(--color-chalky);
+  }
+}
