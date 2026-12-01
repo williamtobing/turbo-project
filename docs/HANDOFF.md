@@ -1,0 +1,225 @@
+# Handoff: continuing this work with any AI agent
+
+Written 2 December 2026. Read this first if you are an AI agent (or a person) picking up the work
+on this repository. It says what the owner asked for, what was done, what was decided and why, what
+is still open, and what could come next. The full before/after record of the rewrite is in
+[SITE-REWRITE-2026-12.md](SITE-REWRITE-2026-12.md); the day-to-day rules for working in the repo
+are in [../AGENTS.md](../AGENTS.md) and [../README.md](../README.md).
+
+## 1. Where things stand
+
+| What            | State                                                                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Repository      | `williamtobing/turbo-project` on GitHub (public). It builds https://www.williamtobing.com                                                                                            |
+| Local clone     | `~/Code/_dash/turbo-project` (`~/Code/_dash` is only a folder that holds repos)                                                                                                      |
+| Branch          | `hot-main/FE-030`, cut from `main` at `9e5375e`                                                                                                                                      |
+| Pushed?         | **No.** Nothing is pushed, there is no pull request, and nothing is deployed                                                                                                         |
+| Live site       | Still the old version (what `main` builds)                                                                                                                                           |
+| Checks          | `prettier --check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` all pass                                                                                                |
+| Verified where  | Locally, in Chromium only. No Vercel deploy and no GitHub Actions run has happened yet                                                                                               |
+| Change document | `SITE-REWRITE-2026-12.md` was still being assembled when this file was first committed. If it is missing, its content can be rebuilt from `git diff main...HEAD` and section 3 below |
+
+The owner checks the result locally first. **Do not push, open a pull request or merge until he
+asks.** When he does, follow section 6.
+
+## 2. What the owner asked for, in order
+
+1. **"I want to maybe finish and refactor this: williamtobing.com."** He supplied an export of
+   notes about himself as background, mainly for the software-engineering parts.
+2. **Start, with these conditions:**
+   - The repo must live in its own subfolder (`_dash/turbo-project`), not directly in `_dash`.
+   - "Just find the most fit in upgrade or anything that can work, and then update the content."
+   - Do it on a new branch that he will merge to `main` later.
+   - Use his LinkedIn profile as the reference for his career.
+   - Find out how he codes and what he has done recently from the other projects on his machine
+     (repositories, pull requests and the ticket details in them).
+3. **Not push yet. Instead:**
+   - A comprehensive document of the major changes, with every detail and the before/after.
+   - Fix the "6 Issues" that the Next.js dev overlay showed.
+   - Do not say "professionally since 2021"; say "6+ years of professional experience".
+   - Make the window-style cards more interactive: hover on the title-bar buttons, a pop-up
+     dialog window when maximise is pressed, dragging the window, "a good fit, enough variation".
+4. **This document**: a guide so the work can continue with any other AI agent.
+
+He prefers recommendations backed by official documentation and evidence over opinion.
+
+## 3. What was done
+
+Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md`.
+
+**Investigation (no code changes)**
+
+- Found the real source of the live site. `turbo-project` builds it; the repo `next-web` that
+  claims the domain is an abandoned predecessor.
+- Audited `main`: 84 verified findings. The root cause of most: every page was a Client Component
+  that picked a "browser" or "mobile" copy of itself from the user agent, so the server sent only
+  a spinner.
+- Read his LinkedIn profile and his recent work, and had every statement about that work
+  fact-checked before it went on the site.
+
+**The rewrite (commit `refactor: rebuild the site on Next 16 as one server-rendered tree`)**
+
+- One responsive, server-rendered tree per route. `/` and `/about` are static and their HTML holds
+  the whole page. The browser/mobile copies, the loader and the debug route are gone.
+- Toolchain: Next 14.2.4 → 16.4.6, React 18 → 19, Tailwind 3 → 4, TypeScript 5.1 → 6.0, ESLint 8 →
+  9 (flat config, type-checked), Turborepo 1 → 2, pnpm 8 → 10, Node pinned to 26, Husky 8 → 9.
+  Shared config lives in `tooling/*`. Versions are pinned once in the `catalog:` of
+  `pnpm-workspace.yaml`.
+- Content brought up to December 2026 and moved into `apps/next-adaptive/src/content` as data
+  validated by Zod.
+- Accessibility, metadata and performance work: real links and buttons, keyboard and focus
+  handling, pause control on the marquee, reduced-motion support, per-page canonical URLs, a
+  generated share image, sitemap, robots, structured data, a 404 page.
+- Tests with Vitest (74 at the time of writing), a CI workflow, a README.
+- An independent review of the rewrite produced 67 verified findings, none blocking. All were
+  fixed except the ones that are the owner's decision (section 5) and a few optional refactors.
+
+**After his feedback (three later commits)**
+
+- `fix:` a filter that drops the 3D runtime's reports about layers it cannot draw. Those 117
+  `console.error` calls were the "6 Issues". See `src/lib/unsupported-layer-reports.ts`.
+- `feat:` the About text says "6+ years of professional experience".
+- `feat:` working window buttons. Cards minimise, pop out into a draggable native `<dialog>`, and
+  close into a "Reopen" placeholder. The About window folds, fills the screen, and its close
+  button leads home. See `src/components/ui/window-card.tsx`, `page-window.tsx` and
+  `window-controls.tsx`.
+
+**Documents**
+
+- `docs/SITE-REWRITE-2026-12.md`: the before/after record, written in seven sections and
+  fact-checked against the code, with screenshots in `docs/images/site-rewrite/`.
+- `docs/HANDOFF.md` (this file) and `AGENTS.md`.
+
+## 4. Decisions already made, and why
+
+Change these only with a reason; each was checked.
+
+| Decision                                                    | Why                                                                                                                            |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| One responsive tree, no user-agent split                    | The split forced client-only rendering, duplicated every page, and broke tablets and unknown devices                           |
+| Versions mirror his own current project template            | That template is his written standard (Next 16, React 19, Tailwind 4, TypeScript 6, ESLint 9, Turborepo 2, Vitest)             |
+| pnpm **10**, not 12 as in his template                      | Vercel's build image always has pnpm 6–10; 11 and 12 only where present. pnpm 12 writes a lockfile that older pnpm cannot read |
+| TypeScript 6, not 7                                         | typescript-eslint 8 does not support TypeScript 7 yet                                                                          |
+| Node from `engines` (`26.x`) in the app's `package.json`    | Vercel reads `engines` from the project's Root Directory, and has retired Node 18 and 20                                       |
+| Keep the workspace and the folder name `apps/next-adaptive` | The Vercel project's Root Directory points at that folder. Renaming it breaks the deploy                                       |
+| `cn` on the server, `cx` in Client Components               | `cn` (class merging with conflict resolution) carries about 25 kB gzip of tables; nothing on the client needs it               |
+| Content reaches Client Components as props                  | Importing `~/content/*` in a Client Component pulls Zod into the browser bundle                                                |
+| Icons generated from Remix Icon 3.5.0                       | Same glyphs the old site pasted by hand, Apache 2.0 licence, reproducible with `pnpm --filter next-adaptive icons`             |
+| Brand logos as static SVG files                             | The marquee shows each twice and the page payload repeats markup; inlining them made the HTML 374 kB                           |
+| A console filter for the 3D scene                           | The scene file itself contains layers the runtime cannot draw. Only re-exporting the scene removes the cause                   |
+| Employer work described at CV level only                    | The site and the repo are public; the employer's repositories are private                                                      |
+
+## 5. Still the owner's decision
+
+Ask him before changing or publishing any of these.
+
+1. **Product names.** The site names "AMODA for Builders" and "Nomadden" and says Nomadden belongs
+   to AMODA. Whether that may be public is his call. The text is in `src/content/projects.ts`,
+   `profile.ts` and `brands.ts`. A neutral fallback is "a hospitality booking platform".
+2. **Hero title.** The hero says "a Software Engineer" (his original wording). LinkedIn says
+   Frontend Engineer. `profile.ts` has `headline` (hero) and `jobTitle` (search engines) apart.
+3. **The site's own story.** The About page still says "the second version of version 4" and
+   "developed myself", and lists the latest version as V4.1. See `src/content/site-history.ts`.
+4. **Lists that were inferred from his repositories, not given by him:** the four roles (Mobile
+   Developer and Design Systems replaced UI Designer and Web Designer), the tech stack, and the
+   tools (VS Code was removed because it is not installed on his machine).
+5. **"College, Aug 2017 – Aug 2020"** was carried over from the old site; LinkedIn did not confirm it.
+
+## 6. How to ship it (only when he asks)
+
+1. Settle section 5, at least item 1.
+2. `git push -u origin hot-main/FE-030`, then open a pull request into `main`.
+3. Watch the CI run (format, lint, typecheck, test, build). It has never run before.
+4. Read the Vercel preview build log. Expect it to detect `pnpm-lock.yaml` version 9 and pnpm 10.
+   If the install fails, check the project settings: Root Directory `apps/next-adaptive`, and
+   **"Include files outside the root directory in the Build Step" must be on**, because the
+   lockfile and `tooling/*` now sit above the app folder. Remove any install or build command
+   override that is not pnpm or turbo based.
+5. On the preview deployment: view the page source (it should contain the text), check the
+   response is cached, and paste the URL into a link-preview checker for the share image.
+6. Merge. To roll back, revert the merge commit or promote the previous deployment in Vercel.
+
+## 7. What could come next
+
+Roughly by value. None of these was asked for unless marked.
+
+**Finish what is open**
+
+- Apply any remaining findings from the review of the window feature (see the end of
+  `SITE-REWRITE-2026-12.md`, "Review of the interactive windows").
+- Re-export the Spline scene without its "Drawing" layers, then delete
+  `src/lib/unsupported-layer-reports.ts`, its test, its use in `spline-scene.tsx` and the
+  `no-console` exception in `apps/next-adaptive/eslint.config.ts`.
+- Replace the plain-text AMODA and Nomadden tiles with real logos, if he may use them. Put the SVG
+  in `src/assets/brands/`, add it to `index.ts`, and use it in `src/app/_components/brand-strip.tsx`.
+
+**Content and pages**
+
+- Pages the earlier site had or planned: Projects (a page per project), Blog, Contact.
+- A static fallback picture on the phone for visitors with reduced motion or a failed scene.
+- Bold and italic in the share image: add Plus Jakarta Sans font files and pass them to
+  `ImageResponse` in `src/app/opengraph-image.tsx`.
+- A `LICENSE` file. The footer says the source is available on GitHub, but the repo has no licence.
+
+**Quality**
+
+- Browser tests with Playwright (his template uses it): the menu, the carousel, the windows, the
+  404 page. Visual regression screenshots at 390, 768, 1024 and 1440 px.
+- Test in Safari and Firefox and with a screen reader. Nothing but Chromium was used so far.
+- Dependabot or Renovate, so versions do not freeze again as they did from 2023 to 2026.
+- Security headers (a Content-Security-Policy needs care: the 3D scene loads from Spline's CDN).
+
+**Upgrades to revisit later**
+
+- pnpm 12 once Vercel carries it in every build image.
+- TypeScript 7 once typescript-eslint supports it; ESLint 10.
+
+## 8. Rules and gotchas for whoever continues
+
+**Environment**
+
+- Use Node 26. On his machine the shell default is Node 24:
+  `export PATH="$HOME/.nvm/versions/node/v26.13.0/bin:$PATH"` (or `nvm use`).
+- pnpm switches itself to the version in `packageManager`. With `CI=true`, `pnpm install` is a
+  frozen install; after changing dependencies run `pnpm install --no-frozen-lockfile`.
+- Stop the dev server before reinstalling `node_modules`.
+- `python3` does not work on his machine (Xcode licence not accepted); use `node`.
+
+**Code** (the README has the full list; the linter enforces most of it, with zero warnings allowed)
+
+- Arrow functions, no classes, no `any`, no non-null `!`, inline type imports, named exports.
+- Server Components by default. A Client Component must not import `~/content/*` or `cn`.
+- Every link, button and input needs `data-testid="<prefix><Name>_<Page>"` (`btn`, `lnk`, `chk`;
+  `dlg` for dialogs). `src/app/test-ids.test.tsx` fails if one is missing or duplicated.
+- Content goes in `src/content`. The Zod schemas fail the build on a bad month, a missing field or
+  a timeline out of order.
+- A new icon: add its Remix Icon name to `scripts/generate-icons.ts`, then run
+  `pnpm --filter next-adaptive icons`. Do not edit `src/components/icons/paths.ts` by hand.
+- Tailwind 4: the theme is in `src/app/styles.css`; colour names are kebab-case
+  (`bg-daisy-bush`). Prettier sorts classes, so run `pnpm format:fix`.
+- jsdom has no modal dialogs, pointer capture, layout, `matchMedia` or observers; the tests stub
+  them. Look at `window-card.test.tsx` and `test-ids.test.tsx` before writing similar tests.
+
+**Git**
+
+- Conventional Commits; a hook checks the message and runs ESLint and Prettier on staged files.
+  Allowed types: `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `temp`, `test`,
+  `vercel`.
+- Branch from `main`; the repo's history uses names like `hot-main/FE-030`.
+- Never push, open a pull request, merge or deploy without his say-so.
+
+**Privacy**
+
+- This repository and the website are public. Do not write internal codenames, client names,
+  ticket details or anything else from his employer's private repositories into code, content,
+  commit messages or documents here.
+- Those repositories sit beside this one under `~/Code`. They may be read as a reference for how
+  he works; never copy code out of them and never change them.
+
+## 9. Asking the next agent to continue
+
+A prompt that works:
+
+> Read `docs/HANDOFF.md`, `AGENTS.md` and `README.md` in `~/Code/_dash/turbo-project`, then
+> `git log --oneline main..HEAD` and `git status`. We are on branch `hot-main/FE-030`. Do not push
+> or open a pull request unless I say so. Next I want: _(your request)_.

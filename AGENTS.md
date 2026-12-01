@@ -1,0 +1,42 @@
+# Agents
+
+The source of [williamtobing.com](https://www.williamtobing.com): one Next.js app
+(`apps/next-adaptive`) in a pnpm + Turborepo workspace, with shared config in `tooling/*`.
+
+Read these before changing anything:
+
+- [README.md](README.md): commands, layout, how to update the content, and the code style.
+  Every change follows that code style, whatever the agent.
+- [docs/HANDOFF.md](docs/HANDOFF.md): what the owner asked for, what was done and why, what is
+  still his decision, and what could come next.
+- [docs/SITE-REWRITE-2026-12.md](docs/SITE-REWRITE-2026-12.md): the before/after record of the
+  December 2026 rewrite.
+
+## Commands
+
+Use Node 26 (`nvm use`). pnpm switches itself to the version pinned in `packageManager`.
+
+- `pnpm install`
+- `pnpm dev`: http://localhost:3000
+- `pnpm lint` / `pnpm lint:fix`: ESLint with type-checked rules; warnings fail
+- `pnpm format` / `pnpm format:fix`; `pnpm exec prettier --check .` covers the root files too
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm build`: every route must come out static (`○`)
+- `pnpm --filter next-adaptive icons`: regenerate the icon paths
+
+All six checks must pass before a commit. Do not disable a lint rule to get around it.
+
+## Rules that are easy to break
+
+1. Server Components by default. A Client Component must not import `~/content/*` (it pulls Zod
+   into the browser) or `cn` from `~/lib/utils` (use `cx` from `class-variance-authority`).
+2. Every link, button and input gets `data-testid="<prefix><Name>_<Page>"`: `btn`, `lnk`, `chk`,
+   and `dlg` for dialogs. A test checks every page.
+3. What the site says about the owner lives in `apps/next-adaptive/src/content`, validated by Zod.
+4. Do not rename `apps/next-adaptive`: the Vercel project builds from that folder.
+5. Versions live once, in the `catalog:` of `pnpm-workspace.yaml`.
+6. Do not edit `src/components/icons/paths.ts` by hand; it is generated.
+7. This repository and the site are public. Nothing from the owner's employer beyond what the site
+   already says: no internal codenames, client names or ticket details.
+8. Conventional Commits. Never push, open a pull request, merge or deploy unless the owner asks.
