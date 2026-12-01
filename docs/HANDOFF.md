@@ -8,16 +8,15 @@ are in [../AGENTS.md](../AGENTS.md) and [../README.md](../README.md).
 
 ## 1. Where things stand
 
-| What            | State                                                                                                                                                                                |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Repository      | `williamtobing/turbo-project` on GitHub (public). It builds https://www.williamtobing.com                                                                                            |
-| Local clone     | `~/Code/_dash/turbo-project` (`~/Code/_dash` is only a folder that holds repos)                                                                                                      |
-| Branch          | `hot-main/FE-030`, cut from `main` at `9e5375e`                                                                                                                                      |
-| Pushed?         | **No.** Nothing is pushed, there is no pull request, and nothing is deployed                                                                                                         |
-| Live site       | Still the old version (what `main` builds)                                                                                                                                           |
-| Checks          | `prettier --check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` all pass                                                                                                |
-| Verified where  | Locally, in Chromium only. No Vercel deploy and no GitHub Actions run has happened yet                                                                                               |
-| Change document | `SITE-REWRITE-2026-12.md` was still being assembled when this file was first committed. If it is missing, its content can be rebuilt from `git diff main...HEAD` and section 3 below |
+| What           | State                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| Repository     | `williamtobing/turbo-project` on GitHub (public). It builds https://www.williamtobing.com |
+| Local clone    | `~/Code/_dash/turbo-project` (`~/Code/_dash` is only a folder that holds repos)           |
+| Branch         | `hot-main/FE-030`, cut from `main` at `9e5375e`                                           |
+| Pushed?        | **No.** Nothing is pushed, there is no pull request, and nothing is deployed              |
+| Live site      | Still the old version (what `main` builds)                                                |
+| Checks         | `prettier --check`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` all pass     |
+| Verified where | Locally, in Chromium only. No Vercel deploy and no GitHub Actions run has happened yet    |
 
 The owner checks the result locally first. **Do not push, open a pull request or merge until he
 asks.** When he does, follow section 6.
@@ -70,7 +69,7 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 - Accessibility, metadata and performance work: real links and buttons, keyboard and focus
   handling, pause control on the marquee, reduced-motion support, per-page canonical URLs, a
   generated share image, sitemap, robots, structured data, a 404 page.
-- Tests with Vitest (74 at the time of writing), a CI workflow, a README.
+- Tests with Vitest (76 at the time of writing), a CI workflow, a README.
 - An independent review of the rewrite produced 67 verified findings, none blocking. All were
   fixed except the ones that are the owner's decision (section 5) and a few optional refactors.
 
@@ -145,8 +144,9 @@ Roughly by value. None of these was asked for unless marked.
 
 **Finish what is open**
 
-- Apply any remaining findings from the review of the window feature (see the end of
-  `SITE-REWRITE-2026-12.md`, "Review of the interactive windows").
+- The review of the window feature left three things open on purpose (section 8 of
+  `SITE-REWRITE-2026-12.md`): each card adds three buttons to the tab order (39 on the home page),
+  moving the pop-up is pointer-only, and the console filter stays on while the 3D scene is shown.
 - Re-export the Spline scene without its "Drawing" layers, then delete
   `src/lib/unsupported-layer-reports.ts`, its test, its use in `spline-scene.tsx` and the
   `no-console` exception in `apps/next-adaptive/eslint.config.ts`.
