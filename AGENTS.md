@@ -5,8 +5,8 @@ The source of [williamtobing.com](https://www.williamtobing.com): one Next.js ap
 
 Read these before changing anything:
 
-- [README.md](README.md): commands, layout, how to update the content, and the code style.
-  Every change follows that code style, whatever the agent.
+- [README.md](README.md): commands, layout, how to update the content, the colour themes, and the
+  code style. Every change follows that code style, whatever the agent.
 - [docs/HANDOFF.md](docs/HANDOFF.md): what the owner asked for, what was done and why, what is
   still his decision, and what could come next.
 - [docs/SITE-REWRITE-2026-12.md](docs/SITE-REWRITE-2026-12.md): the before/after record of the
@@ -32,8 +32,8 @@ All six checks must pass before a commit. Do not disable a lint rule to get arou
 1. Server Components by default. A Client Component must not import `~/content/*` (it pulls Zod
    into the browser) or `cn` from `~/lib/utils` (use `cx` from `class-variance-authority`).
 2. Every link, button, input and folder toggle (`<summary>`) gets
-   `data-testid="<prefix><Name>_<Page>"`: `btn` (also for a `<summary>`), `lnk`, `chk`, and `dlg` for
-   dialogs. A test checks every page.
+   `data-testid="<prefix><Name>_<Page>"`: `btn` (also for a `<summary>`), `lnk`, `chk`, `rbtn` (radio
+   button), and `dlg` for dialogs. A test checks every page.
 3. What the site says about the owner lives in `apps/next-adaptive/src/content`, validated by Zod.
 4. Do not rename `apps/next-adaptive`: the Vercel project builds from that folder.
 5. Versions live once, in the `catalog:` of `pnpm-workspace.yaml`.
@@ -44,3 +44,13 @@ All six checks must pass before a commit. Do not disable a lint rule to get arou
 9. Update the documents with every change, in the same piece of work: `README.md`,
    `docs/HANDOFF.md`, and a dated entry in section 10 of `docs/SITE-REWRITE-2026-12.md`. Give each
    feature its own commit.
+10. Colours come from the palette in `src/app/styles.css`; do not add one without the owner asking.
+    The page background, window title bars and window bodies use the role classes `bg-surface`,
+    `bg-chrome` and `bg-paper`, never a palette colour directly, or they stop following the theme
+    the visitor picked. A theme only re-casts palette colours into those roles (README, "Colour
+    themes").
+11. `cx` does not resolve conflicting classes. Never give one element two classes for the same
+    property under the same variant (two `hover:bg-*`): the stylesheet's order decides which
+    wins, and renaming a class can change it. Pick one with a condition. One older exception is
+    left, the maximised window in `page-window.tsx` (`rounded-none`, `shadow-none` and `border-0!`
+    over the box's own classes). Do not copy it.

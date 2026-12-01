@@ -50,6 +50,9 @@ asks.** When he does, follow section 6.
 8. **Not as windows inside a window.** The first version reused the home page's window cards in the
    pane. He rejected that: the content should be the same, but shown in a way that makes sense
    inside a folder window.
+9. **A more refreshing view, with the same colours.** Keep the current palette and vary it by
+   mixing the colours he already uses; put a selector in the bottom bar so a look can be chosen.
+   On a commit of its own.
 
 He prefers recommendations backed by official documentation and evidence over opinion.
 
@@ -80,7 +83,7 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 - Accessibility, metadata and performance work: real links and buttons, keyboard and focus
   handling, pause control on the marquee, reduced-motion support, per-page canonical URLs, a
   generated share image, sitemap, robots, structured data, a 404 page.
-- Tests with Vitest (98 at the time of writing), a CI workflow, a README.
+- Tests with Vitest (135 at the time of writing), a CI workflow, a README.
 - An independent review of the rewrite produced 67 verified findings, none blocking. All were
   fixed except the ones that are the owner's decision (section 5) and a few optional refactors.
 
@@ -121,6 +124,27 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 - Lesson worth keeping: "the same content" means the same information, not the same components.
   Inside a window, show things the way a folder would: lists, folders, files, a status bar.
 
+**Colour themes (one commit, `feat: let visitors pick a colour theme made from the palette`)**
+
+- Five themes: Classic (the look so far, and the default), Lavender, Sky, Sand and Sunny. None adds
+  a colour. Each decides which palette colour plays three roles: `surface` (the page), `chrome`
+  (window title bars and their buttons, the role chips, the menu drawer) and `paper` (the inside of
+  a window). `sky-blue`, a colour of his 2023 palette that the rewrite had dropped as unused, is
+  back for the Sky theme.
+- The selector is a row of five small windows in the footer's bottom bar, each drawn in its own
+  theme: at the right from 768px up, centred under the credit line on narrower screens. They are radio buttons, so the arrow keys work. The choice is kept in
+  `localStorage` and applied before the page is painted.
+- Where to look: the theme rules in `src/app/styles.css`, the list in `src/config/themes.ts`,
+  `src/lib/theme-store.ts`, `src/components/layout/theme-picker.tsx`, and `src/app/layout.tsx`
+  for the start-up script. The README has a section "Colour themes" on adding one.
+- Not themed on purpose: the footer, the brand tiles, the phone's body and screen, the share
+  image, and all text colours. (One thing on the phone's screen does follow the
+  theme: the title bar of the small code window takes the chrome colour. Its body stays white.)
+- The selector is hidden where it could not work: with JavaScript off, and with forced colours.
+- An independent review of the change, before it was committed, found one real defect and it was
+  fixed in the same commit: renaming a hover class had flipped which of two hover fills on a
+  window's close box won, so the box turned pale with a white icon. See the gotcha in section 8.
+
 **Documents**
 
 - `docs/SITE-REWRITE-2026-12.md`: the before/after record, written in seven sections and
@@ -131,20 +155,24 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 
 Change these only with a reason; each was checked.
 
-| Decision                                                    | Why                                                                                                                                          |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| One responsive tree, no user-agent split                    | The split forced client-only rendering, duplicated every page, and broke tablets and unknown devices                                         |
-| Versions mirror his own current project template            | That template is his written standard (Next 16, React 19, Tailwind 4, TypeScript 6, ESLint 9, Turborepo 2, Vitest)                           |
-| pnpm **10**, not 12 as in his template                      | Vercel's build image always has pnpm 6–10; 11 and 12 only where present. pnpm 12 writes a lockfile that older pnpm cannot read               |
-| TypeScript 6, not 7                                         | typescript-eslint 8 does not support TypeScript 7 yet                                                                                        |
-| Node from `engines` (`26.x`) in the app's `package.json`    | Vercel reads `engines` from the project's Root Directory, and has retired Node 18 and 20                                                     |
-| Keep the workspace and the folder name `apps/next-adaptive` | The Vercel project's Root Directory points at that folder. Renaming it breaks the deploy                                                     |
-| `cn` on the server, `cx` in Client Components               | `cn` (class merging with conflict resolution) carries about 25 kB gzip of tables; nothing on the client needs it                             |
-| Content reaches Client Components as props                  | Importing `~/content/*` in a Client Component pulls Zod into the browser bundle                                                              |
-| Icons generated from Remix Icon 3.5.0                       | Same glyphs the old site pasted by hand, Apache 2.0 licence, reproducible with `pnpm --filter next-adaptive icons`                           |
-| Brand logos as static SVG files                             | The marquee shows each twice and the page payload repeats markup; inlining them made the HTML 374 kB                                         |
-| The phone shows rotating greetings instead of the 3D scene  | The owner asked for it. It also removed about 2 MB of third-party JavaScript, the site's only requests to other hosts, and the console noise |
-| Employer work described at CV level only                    | The site and the repo are public; the employer's repositories are private                                                                    |
+| Decision                                                    | Why                                                                                                                                                                                          |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One responsive tree, no user-agent split                    | The split forced client-only rendering, duplicated every page, and broke tablets and unknown devices                                                                                         |
+| Versions mirror his own current project template            | That template is his written standard (Next 16, React 19, Tailwind 4, TypeScript 6, ESLint 9, Turborepo 2, Vitest)                                                                           |
+| pnpm **10**, not 12 as in his template                      | Vercel's build image always has pnpm 6–10; 11 and 12 only where present. pnpm 12 writes a lockfile that older pnpm cannot read                                                               |
+| TypeScript 6, not 7                                         | typescript-eslint 8 does not support TypeScript 7 yet                                                                                                                                        |
+| Node from `engines` (`26.x`) in the app's `package.json`    | Vercel reads `engines` from the project's Root Directory, and has retired Node 18 and 20                                                                                                     |
+| Keep the workspace and the folder name `apps/next-adaptive` | The Vercel project's Root Directory points at that folder. Renaming it breaks the deploy                                                                                                     |
+| `cn` on the server, `cx` in Client Components               | `cn` (class merging with conflict resolution) carries about 25 kB gzip of tables; nothing on the client needs it                                                                             |
+| Content reaches Client Components as props                  | Importing `~/content/*` in a Client Component pulls Zod into the browser bundle                                                                                                              |
+| Icons generated from Remix Icon 3.5.0                       | Same glyphs the old site pasted by hand, Apache 2.0 licence, reproducible with `pnpm --filter next-adaptive icons`                                                                           |
+| Brand logos as static SVG files                             | The marquee shows each twice and the page payload repeats markup; inlining them made the HTML 374 kB                                                                                         |
+| The phone shows rotating greetings instead of the 3D scene  | The owner asked for it. It also removed about 2 MB of third-party JavaScript, the site's only requests to other hosts, and the console noise                                                 |
+| Employer work described at CV level only                    | The site and the repo are public; the employer's repositories are private                                                                                                                    |
+| A theme re-casts the palette; it never adds a colour        | The owner asked to keep his palette and vary it. Three roles are enough to change the page, the window bars and the window bodies                                                            |
+| Every theme keeps a light page                              | Text in `bunker`, `daisy-bush` and `bright-gray` sits on the page and in windows. A test computes the contrast and fails below WCAG AA                                                       |
+| The theme is set by a small inline script, not by React     | It must run before the first paint, or a returning visitor sees the default theme flash. React then leaves the attribute alone; if a failed hydration ever resets it, the store puts it back |
+| A hand-written store, not a theme library                   | It is about 100 lines on React's own `useSyncExternalStore`, adds no dependency, and keeps the routes static                                                                                 |
 
 ## 5. Still the owner's decision
 
@@ -167,6 +195,10 @@ Ask him before changing or publishing any of these.
    window cards, and `/projects` and `/timeline` show the same content as folders and a table.
    Whether the home sections stay, get shorter, or link to the new pages is his call. So is
    whether the folders on `/projects` start open (as now) or closed.
+8. **The themes** were composed and named by the agent: Lavender, Sky, Sand and Sunny, beside
+   Classic. Which combinations stay, what they are called, and which one a first-time visitor
+   gets (now Classic, so nothing changes for anyone who does not touch the selector) is his call.
+   The README section "Colour themes" says where each of those is changed.
 
 ## 6. How to ship it (only when he asks)
 
@@ -191,6 +223,16 @@ Roughly by value. None of these was asked for unless marked.
 - The review of the window feature left two things open on purpose (section 8 of
   `SITE-REWRITE-2026-12.md`): each card adds three buttons to the tab order (39 on the home page),
   and moving the pop-up is pointer-only.
+- A dark theme, or one with a strongly coloured page. Not possible with the three roles alone:
+  text and borders are `bunker` everywhere, so it needs roles for the text, the accent and the
+  hard shadows first. The contrast test in `themes.test.ts` will say when a theme is unreadable.
+- The theme selector lives in the footer, and the 404 page has no footer. The 404 page follows the
+  chosen theme but cannot change it, and because the store listens for other tabs only while a
+  selector is mounted, a 404 page open in another tab keeps its theme until it is loaded again.
+- Follow the system's light or dark setting for a first-time visitor, once a dark theme exists.
+- For a returning visitor with another theme, the selector's ring sits on Classic until the
+  scripts have run (the page itself is right from the first paint). Drawing the ring from the
+  attribute on `<html>` instead of from the radio button's state would fix it.
 - The phone's greeting is only on the desktop layout, as the phone itself is. Showing it on small
   screens too would need a design for it.
 - Replace the plain-text AMODA and Nomadden tiles with real logos, if he may use them. Put the SVG
@@ -200,7 +242,6 @@ Roughly by value. None of these was asked for unless marked.
 
 - More pages: a page per project (the list page `/projects` exists now), Blog, Contact. A new page
   needs a route under `src/app` and an entry in `navItems`.
-- A static fallback picture on the phone for visitors with reduced motion or a failed scene.
 - Bold and italic in the share image: add Plus Jakarta Sans font files and pass them to
   `ImageResponse` in `src/app/opengraph-image.tsx`.
 - A `LICENSE` file. The footer says the source is available on GitHub, but the repo has no licence.
@@ -211,7 +252,12 @@ Roughly by value. None of these was asked for unless marked.
   page list and folders of the window pages, the 404 page. Visual regression screenshots at 390, 768, 1024 and 1440 px.
 - Test in Safari and Firefox and with a screen reader. Nothing but Chromium was used so far.
 - Dependabot or Renovate, so versions do not freeze again as they did from 2023 to 2026.
-- Security headers (a Content-Security-Policy is simple now: the site loads nothing from other hosts).
+- Make the maximised window's classes exclusive. `page-window.tsx` adds `rounded-none`,
+  `shadow-none` and `border-0!` on top of the box's own classes and so depends on the order of the
+  stylesheet, the kind of conflict that broke the close box's hover during the theme work.
+- Security headers. The site loads nothing from other hosts, but a Content-Security-Policy has to
+  allow the inline scripts: Next.js's own, and the one that applies the theme (`themeInitScript` in
+  `src/config/themes.ts`). A hash for that one works with static pages; a nonce would not.
 
 **Upgrades to revisit later**
 
@@ -234,16 +280,27 @@ Roughly by value. None of these was asked for unless marked.
 - Arrow functions, no classes, no `any`, no non-null `!`, inline type imports, named exports.
 - Server Components by default. A Client Component must not import `~/content/*` or `cn`.
 - Every link, button, input and folder toggle (`<summary>`) needs
-  `data-testid="<prefix><Name>_<Page>"` (`btn`, `lnk`, `chk`; `dlg` for dialogs; a `<summary>` takes
-  `btn`). `src/app/test-ids.test.tsx` fails if one is missing or duplicated.
+  `data-testid="<prefix><Name>_<Page>"` (`btn`, `lnk`, `chk`, `rbtn` for a radio button; `dlg` for
+  dialogs; a `<summary>` takes `btn`). `src/app/test-ids.test.tsx` fails if one is missing or duplicated.
 - Content goes in `src/content`. The Zod schemas fail the build on a bad month, a missing field or
   a timeline out of order.
 - A new icon: add its Remix Icon name to `scripts/generate-icons.ts`, then run
   `pnpm --filter next-adaptive icons`. Do not edit `src/components/icons/paths.ts` by hand.
 - Tailwind 4: the theme is in `src/app/styles.css`; colour names are kebab-case
   (`bg-daisy-bush`). Prettier sorts classes, so run `pnpm format:fix`.
+- The page background, window title bars and window bodies take `bg-surface`, `bg-chrome` and
+  `bg-paper`, not a palette colour, so they follow the visitor's theme. Check a new component in
+  all five themes: a background that equals the one behind it in some theme hides a hover state.
+- `cx` keeps both of two conflicting classes (`hover:bg-paper hover:bg-daisy-bush`), and the
+  order of the rules in the generated stylesheet picks the winner. Renaming a class
+  can therefore change what a visitor sees. Give an element one class per property and state;
+  `window-controls.test.tsx` shows how to test for it.
 - jsdom has no modal dialogs, pointer capture, layout, `matchMedia` or observers; the tests stub
   them. Look at `window-card.test.tsx` and `test-ids.test.tsx` before writing similar tests.
+- A test that reads a source file takes the path from `import.meta.dirname` (see
+  `themes.test.ts`), not from `new URL('…', import.meta.url)`: Vite rewrites that pattern into an
+  asset address. An error thrown by an inline `<script>` that a test adds does not reach the test;
+  listen for the window's `error` event.
 
 **Git**
 

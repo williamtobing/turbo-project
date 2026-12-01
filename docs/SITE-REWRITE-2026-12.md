@@ -16,16 +16,16 @@ pictures, then go to the section you need.
 
 |                                    | Before                                                                     | After                                                                                                                                                                  |
 | ---------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| What the server sends for `/`      | A spinner. 28,032 bytes; with JavaScript off: 0 headings, 0 links, 0 words | The whole page. 241 kB (49 kB gzip); with JavaScript off: 19 headings, 22 links, about 1,080 words                                                                     |
+| What the server sends for `/`      | A spinner. 28,032 bytes; with JavaScript off: 0 headings, 0 links, 0 words | The whole page. 251 kB (52 kB gzip); with JavaScript off: 19 headings, 22 links, about 1,090 words                                                                     |
 | How pages are rendered             | On every request (`no-store`), then again in the browser                   | Once, at build time; every route is static and cacheable                                                                                                               |
 | Layout for phone and desktop       | Two copies of every page, picked from the user agent in the browser        | One responsive tree per page, CSS breakpoints                                                                                                                          |
-| First-load JavaScript              | 179 kB for `/`, 154 kB for `/about` (Next 14's own figure)                 | 156 kB for `/`, 139 kB for `/about`, `/projects` and `/timeline` (gzip sum of the scripts the HTML references; counted differently, so not a like-for-like comparison) |
+| First-load JavaScript              | 179 kB for `/`, 154 kB for `/about` (Next 14's own figure)                 | 161 kB for `/`, 142 kB for `/about`, `/projects` and `/timeline` (gzip sum of the scripts the HTML references; counted differently, so not a like-for-like comparison) |
 | Pages                              | `/`, `/about`, and a debug route                                           | `/`, `/about`, `/projects`, `/timeline`, and a 404 page                                                                                                                |
 | Framework                          | Next.js 14.2.4 (an unsupported release line), React 18                     | Next.js 16.4.6, React 19                                                                                                                                               |
 | Styling                            | Tailwind CSS 3, JavaScript config                                          | Tailwind CSS 4, theme in CSS                                                                                                                                           |
 | Language and lint                  | TypeScript 5.1; ESLint 8 with `.eslintrc`                                  | TypeScript 6.0; ESLint 9 flat config with type-checked rules, zero warnings allowed                                                                                    |
 | Workspace                          | pnpm 8, Turborepo 1, no Node pin, two lockfiles                            | pnpm 10, Turborepo 2, Node 26, one lockfile, one version catalog, shared config in `tooling/*`                                                                         |
-| Tests and CI                       | None                                                                       | 98 unit and component tests; a workflow that checks format, lint, types, tests and build                                                                               |
+| Tests and CI                       | None                                                                       | 135 unit and component tests; a workflow that checks format, lint, types, tests and build                                                                              |
 | Commit hooks                       | Present but not executable, so they never ran                              | Run ESLint and Prettier on staged files and check the commit message                                                                                                   |
 | Content                            | Frozen in August 2023 ("Juragan Material, Feb 2023 - Present")             | December 2026, from LinkedIn and recent work; kept as data validated at build time                                                                                     |
 | Navigation                         | Double-click handlers on `div`s and `window.open`                          | Links and buttons; keyboard and screen-reader support                                                                                                                  |
@@ -33,9 +33,10 @@ pictures, then go to the section you need.
 | Search and sharing                 | One static metadata object; 120x120 share image                            | Per-page titles and canonical URLs, 1200x630 share image, sitemap, robots, structured data, 404 page                                                                   |
 | Console in development             | "6 Issues" (117 errors from the 3D scene)                                  | None                                                                                                                                                                   |
 | On the phone's screen              | A 3D scene, with about 2 MB of JavaScript fetched from another host        | "Hello" in 18 spoken and 4 programming languages, in rotation, with a pause button                                                                                     |
+| Colour themes                      | One look                                                                   | Five, each made by re-casting the same palette; picked in the footer and remembered by the browser                                                                     |
 | Requests to other hosts on a visit | Cloudinary (logo images) and Spline (the 3D scene)                         | None                                                                                                                                                                   |
 
-The whole diff, without the lockfile and this folder: 179 files changed, 4485 insertions(+), 6538 deletions(-).
+The whole diff, without the lockfile and this folder: 193 files changed, 5953 insertions(+), 6538 deletions(-).
 
 ### Commits on the branch
 
@@ -58,6 +59,8 @@ Oldest first. Later documentation commits come after these.
 | `503354d` | feat: give recent projects and the timeline their own pages in the window   |
 | `a7d5030` | feat: show projects and the timeline as folder contents, not windows        |
 | `364c42b` | fix: small defects found in review of the window pages                      |
+| `e23d608` | docs: record the two window pages and their folder-style design             |
+| `a4d2ff7` | feat: let visitors pick a colour theme made from the palette                |
 
 ### Pictures
 
@@ -76,6 +79,18 @@ The two pages added to the window, on a desktop and on a phone:
 | --------------------------------------------------- | --------------------------------------------------- |
 | ![](images/site-rewrite/after-projects-desktop.jpg) | ![](images/site-rewrite/after-timeline-desktop.jpg) |
 | ![](images/site-rewrite/after-projects-mobile.jpg)  | ![](images/site-rewrite/after-timeline-mobile.jpg)  |
+
+The four themes beside Classic, and the selector in the footer that picks one:
+
+| Lavender                                                  | Sky                                                  |
+| --------------------------------------------------------- | ---------------------------------------------------- |
+| ![](images/site-rewrite/after-theme-lavender-desktop.jpg) | ![](images/site-rewrite/after-theme-sky-desktop.jpg) |
+
+| Sand                                                  | Sunny                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------ |
+| ![](images/site-rewrite/after-theme-sand-desktop.jpg) | ![](images/site-rewrite/after-theme-sunny-desktop.jpg) |
+
+![The theme selector in the footer's bottom bar](images/site-rewrite/after-theme-picker.png)
 
 The phone's screen, on a spoken greeting and on a code greeting:
 
@@ -3377,6 +3392,236 @@ What no section could establish, because the branch has not been pushed or deplo
 
 Each later change gets an entry here: what changed, the before and after, and which earlier
 statements it replaces. Newest first.
+
+### 2 December 2026: five colour themes from the one palette
+
+Commit `a4d2ff7`, "feat: let visitors pick a colour theme made from the palette". The owner asked for
+a more refreshing view that keeps the current colour palette, made by mixing and varying the colours
+he already uses, with a selector in the bottom bar so a look can be chosen.
+
+The page in the four new themes (the fifth, Classic, is the look in every other "after" picture of this document, apart from the two window pages below):
+
+| Lavender                                                  | Sky                                                  |
+| --------------------------------------------------------- | ---------------------------------------------------- |
+| ![](images/site-rewrite/after-theme-lavender-desktop.jpg) | ![](images/site-rewrite/after-theme-sky-desktop.jpg) |
+
+| Sand                                                  | Sunny                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------ |
+| ![](images/site-rewrite/after-theme-sand-desktop.jpg) | ![](images/site-rewrite/after-theme-sunny-desktop.jpg) |
+
+The window pages follow the theme too. Recent projects in Lavender, the timeline in Sunny:
+
+|                                                                    |                                                                 |
+| ------------------------------------------------------------------ | --------------------------------------------------------------- |
+| ![](images/site-rewrite/after-theme-lavender-projects-desktop.jpg) | ![](images/site-rewrite/after-theme-sunny-timeline-desktop.jpg) |
+
+The selector, in the bar at the bottom of the footer, enlarged. Classic is chosen:
+
+![The theme selector in the footer's bottom bar](images/site-rewrite/after-theme-picker.png)
+
+Six earlier pictures that show the footer were taken again with the new bottom bar:
+`after-home-desktop.jpg`, `after-home-mobile.jpg`, `after-about-desktop.jpg`,
+`after-about-mobile.jpg`, `after-about-maximized-desktop.jpg` and `after-timeline-desktop.jpg`. The
+other pictures do not show the bar and are unchanged.
+
+#### The themes
+
+A theme does not bring a colour. It decides which colour of the palette plays each of three roles:
+
+| Role      | Class        | What it colours                                                                                                                                                                                                          |
+| --------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `surface` | `bg-surface` | The page behind everything: the home page, the area around the window on `/about`, `/projects` and `/timeline`, the 404 page                                                                                             |
+| `chrome`  | `bg-chrome`  | Every box that does not name a fill: window title bars, the toolbar and status bar of the explorer window, the role chips, the menu button, the code window on the phone. Also the title-bar buttons and the menu drawer |
+| `paper`   | `bg-paper`   | The inside of a window: the cards, the pop-up, the explorer window's list and pane, the 404 window. Also the icon cell of a role chip, the drawer's close button, and a minimise or maximise button under the pointer    |
+
+| Theme    | Surface                | Chrome                    | Paper                  |
+| -------- | ---------------------- | ------------------------- | ---------------------- |
+| Classic  | `my-white` `#eaeeff`   | `portage` `#879be8`       | `chalky` `#e8d487`     |
+| Lavender | `my-white` `#eaeeff`   | `dull-lavender` `#a387e8` | `pure-white` `#ffffff` |
+| Sky      | `pure-white` `#ffffff` | `sky-blue` `#87cbe8`      | `my-white` `#eaeeff`   |
+| Sand     | `chalky` `#e8d487`     | `portage` `#879be8`       | `my-white` `#eaeeff`   |
+| Sunny    | `pure-white` `#ffffff` | `chalky` `#e8d487`        | `my-white` `#eaeeff`   |
+
+Classic is the default and uses the colours the site had before this change.
+
+Two limits shaped the list, and a test holds both:
+
+- **The page stays light.** Text in `bunker`, the accent `daisy-bush` and the muted `bright-gray` sit
+  directly on the surface and on the paper. On `portage` or `dull-lavender` the last two fall below
+  the 4.5:1 that [WCAG 2.2, 1.4.3](https://www.w3.org/TR/WCAG22/#contrast-minimum) asks of body
+  text (`bright-gray` on `portage` is 3.5:1). So `portage` and `dull-lavender` can only be chrome. The five themes use `my-white`, `pure-white` and `chalky` for surface and paper; `sky-blue` would pass too (`bright-gray` on it is 5.2:1) but is used as chrome only.
+- **The three roles differ within a theme.** A title bar has to show against the page and against
+  the window's body, and a minimise or maximise button turns from chrome to paper under the
+  pointer.
+
+#### Before and after
+
+| Item                                        | Before                                                                                                                                                                                                   | After                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Looks                                       | One                                                                                                                                                                                                      | Five, chosen by the visitor                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Colours in the palette                      | 14                                                                                                                                                                                                       | 15. `sky-blue` `#87cbe8` is back: it was `skyBlue` in the 2023 palette and the rewrite dropped it as unused. No colour is new                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| How a component names these colours         | By palette colour: `bg-my-white`, `bg-portage`, `bg-chalky`                                                                                                                                              | By role: `bg-surface`, `bg-chrome`, `bg-paper`. The roles are three more variables in `@theme`, each pointing at a palette colour                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| The box's `tone` option                     | `portage` (default), `chalky`, `white`                                                                                                                                                                   | `chrome` (default), `paper`, `white`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Where a theme is defined                    | n/a                                                                                                                                                                                                      | One rule per theme in `src/app/styles.css`, `[data-theme='<id>']`, that sets the three role variables; the id and the name in `src/config/themes.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Where the theme is chosen                   | n/a                                                                                                                                                                                                      | Five swatches in the footer's bottom bar, labelled "Theme": at the right from `md` (768px) up, centred under the credit line below it. A swatch is a tiny window drawn in its own theme: its page colour around a title bar and a body                                                                                                                                                                                                                                                                                                                                                     |
+| What the selector is                        | n/a                                                                                                                                                                                                      | A radio group named "Theme" with one native radio button per theme, named Classic, Lavender, Sky, Sand, Sunny. Tab reaches the chosen one; the arrow keys move to and choose the next                                                                                                                                                                                                                                                                                                                                                                                                      |
+| How a swatch is built                       | n/a                                                                                                                                                                                                      | A `<label>` around the radio button. The radio button is visually hidden (`sr-only`) and the drawn window is `aria-hidden`, so a screen reader gets the name from hidden text in the label. The label also has `title`, so the pointer shows the theme's name as a tooltip: the only visible name a swatch has. The swatch has a 2px `gray-chateau` border that turns white under the pointer, and the pointer becomes a hand. The five radio buttons share `name="theme"`; the group takes its name from the visible word "Theme" through `aria-labelledby`                               |
+| How the chosen swatch is marked             | n/a                                                                                                                                                                                                      | A `chalky` ring with a dark gap around it, so it shows whatever colours the swatch has. With keyboard focus the gap turns white. Both fit in the 4px the bar leaves around a swatch, so nothing is cut off at the end of the page. The two gap colours are two classes for one property; that is safe here because the focus class names both states (`peer-checked:peer-focus-visible:…`), which makes it the more specific one whatever the order of the stylesheet                                                                                                                      |
+| Size of a swatch                            | n/a                                                                                                                                                                                                      | 32 by 24px, 10px apart: above the 24 by 24px of [WCAG 2.2, 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum)                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| How the choice is kept                      | n/a                                                                                                                                                                                                      | The theme's id under the key `theme` in `localStorage`. It is the first thing the site stores in the browser. Nothing is sent anywhere, and there is still no cookie                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| How the theme reaches the page              | n/a                                                                                                                                                                                                      | `data-theme` on `<html>`. The server always renders `classic`; a one-line script, the first thing the root layout puts in `<body>` (in the built HTML only an empty hidden `<div>` of Next.js's own comes before it, and no content does), swaps in the stored id before anything is painted, so a returning visitor sees no flash. The script's text is built from the list of themes and the storage key, so a new theme reaches it without an edit                                                                                                                                      |
+| What the script accepts                     | n/a                                                                                                                                                                                                      | Only one of the five ids. Anything else in storage is ignored, and so is storage that throws                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| React and the attribute                     | n/a                                                                                                                                                                                                      | `<html>` has `suppressHydrationWarning`, because the attribute may differ from what the server rendered. React does not touch it afterwards: it survives moving between pages. Should a failed hydration make React render `<html>` again with the default, the store puts the remembered theme back as soon as the selector mounts                                                                                                                                                                                                                                                        |
+| A second tab                                | n/a                                                                                                                                                                                                      | Follows the choice made in the first one, through the `storage` event: the page and the selector both change. If the storage is cleared, the key removed or an unknown value written, the other tabs go back to Classic; a change to any other key is ignored. The store listens only while a selector is mounted, so the 404 page, which has none, does not follow another tab: it shows the new theme the next time it is loaded                                                                                                                                                         |
+| Coming back to a page                       | n/a                                                                                                                                                                                                      | The selector and the page agree. The radio buttons have `autocomplete="off"`, so the browser does not restore a choice of its own; a page that returns from the back/forward cache reads the remembered theme again (`pageshow`)                                                                                                                                                                                                                                                                                                                                                           |
+| With storage blocked                        | n/a                                                                                                                                                                                                      | The theme still changes; it lasts until the page is loaded afresh                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| With JavaScript off                         | n/a                                                                                                                                                                                                      | The page is in Classic and the selector is not shown (`noscript:hidden`, the media query `scripting: none`). Its radio buttons would still move, and change nothing. Without the selector the bottom bar is only the credit line in its new padding: 24px tall from `md` up (32px before) and 56px at 390px wide (48px before)                                                                                                                                                                                                                                                             |
+| With forced colours (Windows High Contrast) | n/a                                                                                                                                                                                                      | The selector is not shown (`forced-colors:hidden`), and the bar is as tall as with JavaScript off. The system sets every background there, so a theme has nothing to show, and the ring that marks the chosen swatch is a box shadow, which that mode does not draw                                                                                                                                                                                                                                                                                                                        |
+| The 404 page                                | n/a                                                                                                                                                                                                      | Follows the chosen theme. It has no footer, so it has no selector                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| What does not follow the theme              | n/a                                                                                                                                                                                                      | The footer (so that the swatches read the same in every theme), the brand tiles, the phone's body and the background and text of its screen, the white tiles and chips, all text colours, the focus ring, the selection colour, the share image and the browser's `theme-color`. Also the hover fills of the white buttons: `chalky` on "Reopen" and on the phone's pause button, `my-white` on the 404 page's "Back to home". In some themes that fill is the colour behind the button ("Reopen" in Sand; "Back to home" in Sky, Sand and Sunny); the border and the shadow still mark it |
+| Classic compared with before                | n/a                                                                                                                                                                                                      | The same colours everywhere, at rest and on hover, except one hover that changed in every theme: a row of the timeline's table now darkens (`bunker` at 10%) where it used to lighten (white at 50%), because on white paper white would not show                                                                                                                                                                                                                                                                                                                                          |
+| Hover on a title-bar button                 | Minimise and maximise turn `chalky`; close turns `daisy-bush` with a white icon. The close box carried both hover fills, and which one showed depended on the order of the two classes in the stylesheet | Minimise and maximise turn the paper colour; close still turns `daisy-bush` with a white icon, in every theme. Each box carries exactly one hover fill, and a test holds that                                                                                                                                                                                                                                                                                                                                                                                                              |
+| The footer's bottom bar, from `md` up       | One centred line: "Built by … The source code is available on GitHub."                                                                                                                                   | The line at the left, the selector at the right. Still 32px tall while the selector is shown, so the page heights measured in section 3 hold: the footer is 168px at 1440 by 900                                                                                                                                                                                                                                                                                                                                                                                                           |
+| The bottom bar below `md` (768px)           | The line, centred, on two rows: 48px at 390px wide                                                                                                                                                       | The line, and the selector centred under it: 92px at 390px wide. A phone page is 44px taller: the home page 5,128px and About 1,356px at 390px wide                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| The bar's alignment                         | n/a (centred)                                                                                                                                                                                            | Its content lines up with the footer's content above it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| The bar's padding                           | `px-4` on the bar itself and `py-2` on the line: 8px above and below at every width                                                                                                                      | `px-4` moved to the box inside the bar, which is `max-w-7xl` like the footer's box above it; that is what lines the two up. Below `md`: `py-3` and a 12px gap (`gap-y-3`) between the line and the selector, 12 + 32 + 12 + 24 + 12 = 92px at 390px wide. From `md` up: `md:py-1`, 4px above and below the 24px swatches, and at least 24px (`gap-x-6`) between the line and the selector. The line is centred below `md` and `md:text-left` from there                                                                                                                                    |
+| `data-testid` prefixes                      | `btn`, `lnk`, `chk`, `dlg`                                                                                                                                                                               | Also `rbtn`, a radio button: `rbtnThemeClassic_Footer` to `rbtnThemeSunny_Footer`. The name part is made from the theme's id (`sky` gives `ThemeSky`), never from its display name, so renaming a theme does not change its test id. The test that checks every page accepts the new prefix                                                                                                                                                                                                                                                                                                |
+| Client Components                           | Five: menu drawer, carousel, window card, page window, the phone's greeting                                                                                                                              | Six: also the theme selector, `src/components/layout/theme-picker.tsx`. It imports the theme list from `src/config`, which has no Zod in it                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| What the server sends for `/`               | 246.5 kB (50.4 kB gzip), measured on `e23d608`                                                                                                                                                           | 250.8 kB (52.1 kB gzip). Every page grew by 4.3 to 4.7 kB (0.8 to 1.7 kB gzip): the selector and the script. `/about` is 70.8 kB (10.4 kB gzip), `/projects` 84.1 kB (13.0 kB), `/timeline` 62.6 kB (9.4 kB)                                                                                                                                                                                                                                                                                                                                                                               |
+| First-load JavaScript (gzip)                | 159.7 kB for `/`; 141.7 kB for `/about`, `/projects` and `/timeline`, measured on `e23d608`                                                                                                              | 160.6 kB for `/`; 142.4 kB for the other three: 0.8 kB more                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Routes                                      | All static                                                                                                                                                                                               | All static. The theme is never read on the server                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Requests to other hosts                     | None                                                                                                                                                                                                     | None                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `src/app/styles.css`                        | 79 lines                                                                                                                                                                                                 | 130 lines                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Tests                                       | 98 in 15 files                                                                                                                                                                                           | 135 in 19 files                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+
+#### How it is put together
+
+The roles sit beside the palette, and a theme is a rule that points them elsewhere:
+
+```css
+@theme {
+  --color-surface: var(--color-my-white);
+  --color-chrome: var(--color-portage);
+  --color-paper: var(--color-chalky);
+}
+
+@layer base {
+  [data-theme='sky'] {
+    --color-surface: var(--color-pure-white);
+    --color-chrome: var(--color-sky-blue);
+    --color-paper: var(--color-my-white);
+  }
+}
+```
+
+- A value in a plain `@theme` block becomes a variable on `:root` and a utility that refers to it
+  ([Tailwind CSS: theme variables](https://tailwindcss.com/docs/theme)), so `bg-surface` compiles
+  to `background-color: var(--color-surface)` and picks up whatever the nearest `data-theme`
+  says. That is also how a swatch shows its own theme: each swatch carries `data-theme` itself.
+- The five rules are in `@layer base`. Tailwind puts the `@theme` variables on `:root` in its
+  `theme` layer, which comes first; `:root` and `[data-theme='sky']` are equally specific, so the
+  later layer is what lets the rule win on `<html>`. Classic has a rule of its own although it
+  repeats the `@theme` values: its swatch must show Classic inside a page that is in another theme.
+- The selector reads and writes the theme through `src/lib/theme-store.ts`, a small store for
+  React's [`useSyncExternalStore`](https://react.dev/reference/react/useSyncExternalStore). The
+  attribute on `<html>` is the one source of truth; `localStorage` only remembers it. On the server
+  and during hydration the store answers "classic", so the markup matches, and the selector moves
+  to the stored theme right after.
+- `suppressHydrationWarning` covers the attributes of the one element it is on
+  ([React: suppressing unavoidable hydration mismatch errors](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors)).
+- No theme library. The store is about 100 lines, adds no dependency, and the start-up script is
+  rendered by the root layout, a Server Component, so React never renders a `<script>` in the
+  browser.
+
+#### New files
+
+| File                                     | What it is                                                                                                     |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `src/config/themes.ts`                   | The list of themes (id and name), the default, the storage key, the check `isThemeId`, and the start-up script |
+| `src/lib/theme-store.ts`                 | Reads, sets and remembers the theme, and tells the selector when it changes                                    |
+| `src/components/layout/theme-picker.tsx` | The selector: a Client Component, placed in the footer's bottom bar by `site-footer.tsx`                       |
+
+Changed: `src/app/styles.css` (the colour, the roles, the five rules), `src/app/layout.tsx` (the
+attribute and the script), `src/components/layout/site-footer.tsx` (the bar), and the components
+that named the three colours: `neu-box-variants.ts`, `window-controls.tsx`, `window-card.tsx`,
+`page-window.tsx`, `site-menu.tsx`, `roles.tsx`, `not-found.tsx`, `page.tsx`; and `timeline-list.tsx` (the row hover).
+
+#### Tests
+
+37 new tests in four new files; the count went from 98 in 15 files to 135 in 19.
+
+- `src/config/themes.test.ts` (19 tests) reads `styles.css` and holds the theme list and the
+  stylesheet together: ids and names are unique, an id is lowercase letters only, and the default is one of the ids; there is exactly one rule per theme and none for a theme that is not listed; a rule points the three role variables, and no other colour variable, at palette colours, each a different one (a declaration of another kind inside a rule would not be noticed); no two themes look the same; the roles in `@theme` are those of
+  the default theme. For every theme it computes the WCAG contrast of `bunker`, `daisy-bush`
+  and `bright-gray` on the surface and on the paper (at least 4.5:1), of `bunker` on the chrome
+  (4.5:1) and of `daisy-bush` on the chrome (3:1, the large current-page link in the menu
+  drawer). `isThemeId` accepts `sky` and rejects `Sky`, `null` and `undefined`. It also runs the start-up script: a remembered theme is applied, an unknown one and an empty storage are ignored, blocked storage raises no error, and the script's text contains no `<`, so it cannot close its own `<script>` tag.
+- `src/lib/theme-store.test.ts` (8 tests): reading the theme with the default as fallback; the
+  server's answer; applying, remembering and notifying; blocked storage; following another tab,
+  ignoring other keys, and a cleared storage; putting the remembered theme back when the
+  attribute was reset; leaving it alone when nothing valid is remembered; catching up on return
+  from the back/forward cache, and only then.
+- `src/components/layout/theme-picker.test.tsx` (7 tests): a radio group named "Theme" with a
+  named radio button per theme and the default chosen; starting on the theme the page already
+  has; a click applies and remembers the theme; each swatch is drawn with the role classes inside
+  its own `data-theme`; the two classes that hide it; `autocomplete="off"`; the focus mark's
+  class names both states.
+- `src/components/ui/window-controls.test.tsx` (3 tests): the hover fill of each box; never two
+  hover fills on one box; a box with nothing to do is decoration.
+- `src/app/test-ids.test.tsx` accepts the `rbtn` prefix (still 5 tests).
+
+While writing them, three were broken on purpose to see the tests fail: a second rule for a theme, a stray colour variable inside a rule, and the start-up script without its `try`.
+
+#### Earlier statements this replaces
+
+- Sections 1.7, 2 ("Tailwind CSS 3 to 4") and 6: "14 colours" in `styles.css`, and `skyBlue` listed
+  as dropped. There are 15, and `sky-blue` is in use again; `mirage` is still gone.
+- The sizes this document gave until now (241 kB of HTML for `/`, 156 kB and 139 kB of first-load
+  JavaScript, 77 kB and 55 kB for `/projects` and `/timeline`) had been measured a few commits
+  before `e23d608` and were about 3 to 6 kB low by then. The "before" figures in the table above were
+  measured on a fresh build of `e23d608`, the "after" figures on `a4d2ff7`, both the same way: the
+  built HTML file, and the scripts it references without the `nomodule` polyfill, gzip level 9.
+  The line under the summary about the size of the whole diff was out of date in the same way.
+- Section 2: `@theme` in `styles.css` has 18 `--color-*` variables, not 14: the 15 colours and the
+  three roles. Fifteen colours are kept and twelve dropped, not fourteen and thirteen. The "Base
+  styles" table lacks the five theme rules, which are in `@layer base`. The file's line count in
+  section 1.9 (74) is older still.
+- Sections 1.1, 1.5 and 6: five files with `'use client'`, four Client Components on the home page
+  and one on `/about`. There are six files now, of 38 non-test `.tsx` files. `theme-picker.tsx`
+  sits in `SiteFooter`, so it is one more Client Component on `/`, `/about`, `/projects` and
+  `/timeline`, and brings `src/config/themes.ts` and `src/lib/theme-store.ts` into the browser's
+  bundle; the 404 page still has none. `site-footer.tsx` is 67 lines, not 58.
+- Section 1.5: "The old root layout set `suppressHydrationWarning` on `<body>`; the new one does
+  not." `<body>` still has none, but `<html>` now carries it, for the `data-theme` attribute.
+- Section 3: the box's `tone` option is `chrome`, `paper`, `white`, not `portage`, `chalky`, `white`;
+  "the palette … unchanged" still holds, but a window's bar and body are no longer always `portage`
+  and `chalky`; the About page on a 390 by 844 phone is 1,356px tall.
+- Sections 3 and 5.1: a title-bar button is the chrome colour at rest and the paper colour on
+  hover, not always `portage` and `chalky`; the menu drawer is the chrome colour and its close box
+  the paper colour, not always purple and yellow. The contrast figures given there are those of
+  Classic. On the drawer and on a title bar, `bunker` is 6.72:1 in Classic and Sand, 6.13:1 in
+  Lavender, 10.00:1 in Sky and 12.10:1 in Sunny; the drawer's current page in `daisy-bush`, which
+  is large text, is 4.28:1, 3.90:1, 6.36:1 and 7.70:1. Text in `bunker` inside a window is 12.10:1
+  in Classic, 17.89:1 in Lavender and 15.48:1 in the other three.
+- Section 6: the table of `data-testid` prefixes has a fifth row, `rbtn`, with 5 on every page that
+  has the footer; the counts of tests and test files.
+- Section 7: "No security headers" still holds. A Content-Security-Policy would now have to allow
+  one more inline script, the one that applies the theme.
+
+#### Still open
+
+- The themes and their names were chosen by the agent; the owner may want other combinations, other
+  names or another default.
+- No dark theme, and no theme with a strongly coloured page: both need roles for text, the accent
+  and the hard shadows first.
+- The 404 page has no selector, and one that is open in another tab keeps its theme until it is
+  loaded again.
+- For a returning visitor with another theme the page is right from the first paint, but the ring
+  in the selector sits on Classic until the scripts have run, because the server's HTML always
+  marks Classic as chosen.
+- A click on a swatch before the scripts have run moves the ring and changes nothing.
+- Checked in Chromium only: the themes, the selector with mouse and keyboard, a second tab, moving
+  between pages and back, JavaScript off, forced colours, and widths of 320, 390, 768 and 1440px.
 
 ### 2 December 2026: recent projects and the timeline as pages in the window
 

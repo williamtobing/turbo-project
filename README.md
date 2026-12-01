@@ -43,9 +43,8 @@ apps/next-adaptive        the website (Next.js App Router, React 19, Tailwind CS
   src/app                 routes; a route's own components live in its `_components`
   src/components          shared components: ui, icons, illustrations, layout
   src/content             what the site says about me, as typed data validated by Zod
-  src/config              facts about the site itself (URL, links, metadata)
-  src/assets              static files that components import (brand logos)
-  src/lib                 small pure helpers, each with a test next to it
+  src/config              facts about the site itself (URL, links, metadata, colour themes)
+  src/assets              static files that components import (brand logos)  src/lib                 small helpers, tested next to the file; pure, except the theme store
   scripts                 the icon generator
 tooling/eslint            @repo/eslint-config
 tooling/prettier          @repo/prettier-config
@@ -75,6 +74,42 @@ instead of reaching the site.
 
 Short interface labels (section headings, "Hi there,", button names) stay in the components.
 
+## Colour themes
+
+A visitor picks a theme in the bar at the bottom of the footer, and the browser remembers it
+(`localStorage`). A theme never brings a colour of its own: it only decides which colour of the
+palette plays each of three roles.
+
+| Role      | Class        | What it colours                                                      |
+| --------- | ------------ | -------------------------------------------------------------------- |
+| `surface` | `bg-surface` | The page behind everything                                           |
+| `chrome`  | `bg-chrome`  | Window title bars and their buttons, the role chips, the menu drawer |
+| `paper`   | `bg-paper`   | The inside of a window                                               |
+
+| Theme             | Surface      | Chrome          | Paper        |
+| ----------------- | ------------ | --------------- | ------------ |
+| Classic (default) | `my-white`   | `portage`       | `chalky`     |
+| Lavender          | `my-white`   | `dull-lavender` | `pure-white` |
+| Sky               | `pure-white` | `sky-blue`      | `my-white`   |
+| Sand              | `chalky`     | `portage`       | `my-white`   |
+| Sunny             | `pure-white` | `chalky`        | `my-white`   |
+
+- **Add or change a theme:** its id (lowercase letters only) and name go in
+  `apps/next-adaptive/src/config/themes.ts`, its colours in a `[data-theme='<id>']` rule in
+  `src/app/styles.css`. `themes.test.ts` fails if the two lists differ, if a role is missing or not a
+  palette colour, if two roles of a theme share a colour, if two themes use the same three
+  colours, or if text would fall below WCAG AA contrast on it. Renaming an id or removing a theme
+  also means updating the tests that name it: `themes.test.ts`, `src/lib/theme-store.test.ts` and
+  `src/components/layout/theme-picker.test.tsx`.
+- **Change the default:** `defaultThemeId` in `themes.ts`, and the three role values in `@theme` in
+  `styles.css` (the same test keeps them equal).
+- **In components:** use the role classes for those three things. Use a palette class
+  (`bg-daisy-bush`) for what should look the same in every theme: the footer, the brand tiles, the
+  phone's body and screen, text.
+- **One fill per state.** Client Components join classes with `cx`, which keeps both of two
+  classes for the same thing (`hover:bg-paper hover:bg-daisy-bush`); the stylesheet's order then
+  picks the winner, and a rename can flip it. Choose one in the code.
+
 ## Code style
 
 - Arrow-function components and pure functions; no classes.
@@ -82,17 +117,18 @@ Short interface labels (section headings, "Hi there,", button names) stay in the
 - Type imports inline: `import { type Foo, bar } from '...'`.
 - Named exports; default exports only where Next.js needs them (page, layout).
 - Server Components by default. `'use client'` only on the leaves that need the browser
-  (menu drawer, carousel, window cards, the phone's greeting). Those join classes with `cx`; `cn`, which also resolves
+  (menu drawer, carousel, window cards, the page window, the phone's greeting, the theme picker). Those join classes with `cx`; `cn`, which also resolves
   conflicting classes, stays on the server because its tables are heavy.
 - Interactive elements get a `data-testid`: `<prefix><Name>_<Page>`, such as `btnMenu_Home`
-  (`btn` button or folder toggle, `lnk` link, `chk` checkbox). A test checks every page for it.
+  (`btn` button or folder toggle, `lnk` link, `chk` checkbox, `rbtn` radio button; `dlg` for a
+  dialog). A test checks every page for it.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org); a hook checks them.
 
 ## Keeping the documents current
 
 Every change updates the documents in the same piece of work, and every feature gets its own commit.
 
-- `README.md` (this file): commands, layout, the content files, the code style.
+- `README.md` (this file): commands, layout, the content files, the colour themes, the code style.
 - `docs/HANDOFF.md`: what was asked for, what was done, what is still open, what could come next.
 - `docs/SITE-REWRITE-2026-12.md`: add a dated entry to section 10 with the before and after, and
   say which earlier statements it replaces. Refresh the pictures in `docs/images` if the page
