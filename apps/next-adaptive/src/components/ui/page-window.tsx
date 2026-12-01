@@ -74,7 +74,7 @@ export const PageWindow = ({ title, toolbar, children, closeHref, page }: PageWi
           <div hidden={isMinimized}>{toolbar}</div>
         </header>
 
-        <div hidden={isMinimized} className="flex flex-1 bg-chalky">
+        <div hidden={isMinimized} className="flex flex-1 flex-col bg-chalky md:flex-row">
           {children}
         </div>
       </div>

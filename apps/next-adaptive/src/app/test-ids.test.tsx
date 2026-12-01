@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import AboutPage from './about/page';
 import NotFound from './not-found';
 import HomePage from './page';
+import ProjectsPage from './projects/page';
+import TimelinePage from './timeline/page';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
@@ -34,6 +36,8 @@ describe('data-testid convention', () => {
   it.each([
     ['home', <HomePage key="home" />],
     ['about', <AboutPage key="about" />],
+    ['projects', <ProjectsPage key="projects" />],
+    ['timeline', <TimelinePage key="timeline" />],
     ['not found', <NotFound key="not-found" />],
   ])(
     'gives every link, button and input on the %s page a well-formed, unique id',

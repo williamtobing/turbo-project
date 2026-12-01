@@ -34,7 +34,7 @@ export const Hero = () => (
 
     <SiteMenu
       page="Home"
-      items={navItems}
+      items={navItems.map(({ id, label, href }) => ({ id, label, href }))}
       externalLinks={profileLinks.map(({ id, label, href }) => ({ id, label, href }))}
       className="absolute top-0 right-4"
     />
