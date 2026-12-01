@@ -137,6 +137,9 @@ Each item is described in detail, with before/after, in `SITE-REWRITE-2026-12.md
 - Where to look: the theme rules in `src/app/styles.css`, the list in `src/config/themes.ts`,
   `src/lib/theme-store.ts`, `src/components/layout/theme-picker.tsx`, and `src/app/layout.tsx`
   for the start-up script. The README has a section "Colour themes" on adding one.
+- The agent composed and named the four new themes. The owner looked at all five on 2 December
+  2026 and said they look good, so they stay as they are, with Classic as the default. The README
+  section "Colour themes" says where a combination, a name or the default is changed.
 - Not themed on purpose: the footer, the brand tiles, the phone's body and screen, the share
   image, and all text colours. (One thing on the phone's screen does follow the
   theme: the title bar of the small code window takes the chrome colour. Its body stays white.)
@@ -195,10 +198,6 @@ Ask him before changing or publishing any of these.
    window cards, and `/projects` and `/timeline` show the same content as folders and a table.
    Whether the home sections stay, get shorter, or link to the new pages is his call. So is
    whether the folders on `/projects` start open (as now) or closed.
-8. **The themes** were composed and named by the agent: Lavender, Sky, Sand and Sunny, beside
-   Classic. Which combinations stay, what they are called, and which one a first-time visitor
-   gets (now Classic, so nothing changes for anyone who does not touch the selector) is his call.
-   The README section "Colour themes" says where each of those is changed.
 
 ## 6. How to ship it (only when he asks)
 

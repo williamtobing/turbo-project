@@ -61,6 +61,7 @@ Oldest first. Later documentation commits come after these.
 | `364c42b` | fix: small defects found in review of the window pages                      |
 | `e23d608` | docs: record the two window pages and their folder-style design             |
 | `a4d2ff7` | feat: let visitors pick a colour theme made from the palette                |
+| `3410bd4` | docs: record the colour themes and how to add one                           |
 
 ### Pictures
 
@@ -3397,7 +3398,8 @@ statements it replaces. Newest first.
 
 Commit `a4d2ff7`, "feat: let visitors pick a colour theme made from the palette". The owner asked for
 a more refreshing view that keeps the current colour palette, made by mixing and varying the colours
-he already uses, with a selector in the bottom bar so a look can be chosen.
+he already uses, with a selector in the bottom bar so a look can be chosen. He looked at the five
+themes the same day and said they look good.
 
 The page in the four new themes (the fifth, Classic, is the look in every other "after" picture of this document, apart from the two window pages below):
 
@@ -3610,8 +3612,6 @@ While writing them, three were broken on purpose to see the tests fail: a second
 
 #### Still open
 
-- The themes and their names were chosen by the agent; the owner may want other combinations, other
-  names or another default.
 - No dark theme, and no theme with a strongly coloured page: both need roles for text, the accent
   and the hard shadows first.
 - The 404 page has no selector, and one that is open in another tab keeps its theme until it is
