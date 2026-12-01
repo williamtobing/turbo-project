@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { catchError } from 'next/error';
 import { cx } from 'class-variance-authority';
 
 import { Icon } from '~/components/icons/icon';
 import { reactjsFill } from '~/components/icons/paths';
+import { muteUnsupportedLayerReports } from '~/lib/unsupported-layer-reports';
 
 /** The 3D runtime is about 2 MB of JavaScript: it is fetched only when this component renders it. */
 const Spline = dynamic(() => import('@splinetool/react-spline'), { ssr: false });
@@ -39,6 +40,9 @@ const SceneBoundary = catchError(() => (
 export const SplineScene = () => {
   const shouldShow = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  // The scene reports its unsupported layers while it loads, which starts after this effect has run
+  useEffect(() => (shouldShow ? muteUnsupportedLayerReports() : undefined), [shouldShow]);
 
   if (!shouldShow) return null;
 
