@@ -34,8 +34,6 @@ catalog:
   zod: 4.6.7
 
   # UI
-  '@splinetool/react-spline': 4.2.0
-  '@splinetool/runtime': 2.0.225
   '@tailwindcss/postcss': 4.3.5
   class-variance-authority: 0.7.1
   # shadcn's own class merger; replaces clsx + tailwind-merge

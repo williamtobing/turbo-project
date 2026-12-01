@@ -19,8 +19,6 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@splinetool/react-spline": "catalog:",
-    "@splinetool/runtime": "catalog:",
     "class-variance-authority": "catalog:",
     "cn": "catalog:",
     "embla-carousel-react": "catalog:",
